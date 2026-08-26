@@ -47,4 +47,65 @@ export const authApi = {
     const res = await apiClient.patch<ApiResponse<ClientProfile>>('/clients/profile', data);
     return res.data;
   },
+
+  requestOtp: async (data: {
+    identifier: string;
+    channel?: 'EMAIL' | 'MOBILE';
+    purpose?: string;
+  }) => {
+    const res = await apiClient.post<
+      ApiResponse<{
+        challengeId: string;
+        channel: 'EMAIL' | 'MOBILE';
+        destinationMasked: string;
+        expiresIn: number;
+        resendCooldown: number;
+        message: string;
+      }>
+    >('/auth/otp/request', { channel: 'EMAIL', purpose: 'LOGIN', ...data });
+    return res.data;
+  },
+
+  verifyOtp: async (data: { challengeId: string; otp: string }) => {
+    const res = await apiClient.post<
+      ApiResponse<{
+        user?: ClientUser;
+        accessToken?: string;
+        expiresIn?: number;
+        verified: boolean;
+      }>
+    >('/auth/otp/verify', data);
+    return res.data;
+  },
+
+  resendOtp: async (data: { challengeId: string }) => {
+    const res = await apiClient.post<
+      ApiResponse<{
+        success: boolean;
+        message: string;
+        resendCooldown: number;
+      }>
+    >('/auth/otp/resend', data);
+    return res.data;
+  },
+
+  forgotPassword: async (email: string) => {
+    const res = await apiClient.post<
+      ApiResponse<{
+        challengeId?: string;
+        destinationMasked?: string;
+        message: string;
+      }>
+    >('/auth/forgot-password', { email });
+    return res.data;
+  },
+
+  resetPassword: async (data: {
+    challengeId: string;
+    otp: string;
+    newPassword: string;
+  }) => {
+    const res = await apiClient.post<ApiResponse<void>>('/auth/reset-password', data);
+    return res.data;
+  },
 };

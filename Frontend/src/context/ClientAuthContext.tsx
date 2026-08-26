@@ -9,6 +9,7 @@ interface ClientAuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (credentials: { email: string; password: string }) => Promise<void>;
+  loginWithOtp: (data: { challengeId: string; otp: string }) => Promise<void>;
   register: (data: any) => Promise<void>;
   logout: () => Promise<void>;
   refreshProfile: () => Promise<void>;
@@ -87,6 +88,25 @@ export const ClientAuthProvider: React.FC<{ children: ReactNode }> = ({ children
     }
   };
 
+  const loginWithOtp = async (data: { challengeId: string; otp: string }) => {
+    setIsLoading(true);
+    try {
+      const res = await authApi.verifyOtp(data);
+      if (res.success && res.data && res.data.accessToken && res.data.user) {
+        const { user: userData, accessToken } = res.data;
+        localStorage.setItem('ans_client_token', accessToken);
+        localStorage.setItem('ans_client_user', JSON.stringify(userData));
+        setToken(accessToken);
+        setUser(userData);
+        await refreshProfile();
+      } else {
+        throw new Error(res.message || 'OTP verification failed');
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const register = async (data: any) => {
     setIsLoading(true);
     try {
@@ -129,6 +149,7 @@ export const ClientAuthProvider: React.FC<{ children: ReactNode }> = ({ children
         isAuthenticated: !!token && !!user,
         isLoading,
         login,
+        loginWithOtp,
         register,
         logout,
         refreshProfile,

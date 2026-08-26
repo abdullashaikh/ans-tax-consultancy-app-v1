@@ -12,83 +12,102 @@ import {
   ShieldCheck,
   AlertCircle,
   Plus,
+  Eye,
 } from 'lucide-react';
 import { applicationsApi } from '../../api/applications.api';
 import { documentsApi } from '../../api/documents.api';
 import { useToast } from '../../context/ToastContext';
 import { ClientApplication, ApplicationDocument } from '../../types';
+import { DocumentPreviewModal } from '../../components/portal/DocumentPreviewModal';
 
 const STAGES = ['SUBMITTED', 'UNDER_REVIEW', 'ASSIGNED', 'IN_PROGRESS', 'FILED', 'COMPLETED'];
+
+const DEFAULT_DOC_TYPES = [
+  { id: 1, name: 'PAN Card', code: 'PAN' },
+  { id: 2, name: 'Aadhaar Card', code: 'AADHAAR' },
+  { id: 3, name: 'Form 16 / Salary Certificate', code: 'FORM_16' },
+  { id: 4, name: 'Bank Statement (12 Months)', code: 'BANK_STATEMENT' },
+  { id: 5, name: 'GST Registration Certificate', code: 'GST_CERTIFICATE' },
+  { id: 6, name: 'ITR Acknowledgment / Computation', code: 'ITR_DOCUMENT' },
+  { id: 7, name: 'Company Incorporation / MOA / COI', code: 'COMPANY_DOCUMENT' },
+  { id: 8, name: 'Address Proof (Utility Bill / Rent)', code: 'ADDRESS_PROOF' },
+  { id: 9, name: 'Invoice / Financial Books', code: 'INVOICE' },
+  { id: 10, name: 'Other Tax Document', code: 'OTHER' },
+];
 
 export const ClientApplicationDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const [application, setApplication] = useState<ClientApplication | null>(null);
   const [documents, setDocuments] = useState<ApplicationDocument[]>([]);
-  const [docTypes, setDocTypes] = useState<any[]>([]);
+  const [docTypes, setDocTypes] = useState<any[]>(DEFAULT_DOC_TYPES);
   const [loading, setLoading] = useState(true);
+  const [previewDoc, setPreviewDoc] = useState<any | null>(null);
 
   // Document upload state
   const [selectedDocTypeId, setSelectedDocTypeId] = useState<number>(1);
-  const [fileName, setFileName] = useState('');
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
 
   const { showSuccess, showError } = useToast();
 
-  const loadData = useCallback(async () => {
+  const loadData = async () => {
     if (!id) return;
     try {
       setLoading(true);
-      const [appRes, docRes, typeRes] = await Promise.all([
+      const [appRes, typeRes, docRes] = await Promise.all([
         applicationsApi.getById(id),
-        documentsApi.listByApplication(id).catch(() => ({ success: true, data: [] })),
         documentsApi.listDocumentTypes().catch(() => ({ success: true, data: [] })),
+        documentsApi.listByApplication(id).catch(() => ({ success: true, data: [] })),
       ]);
 
-      if (appRes.success && appRes.data) setApplication(appRes.data);
-      if (docRes.success) setDocuments(docRes.data || []);
-      if (typeRes.success && typeRes.data?.length) {
+      if (appRes.success && appRes.data) {
+        setApplication(appRes.data);
+      }
+
+      if (typeRes.success && typeRes.data && typeRes.data.length > 0) {
         setDocTypes(typeRes.data);
         setSelectedDocTypeId(typeRes.data[0].id);
       }
+
+      if (docRes.success && docRes.data) {
+        setDocuments(docRes.data);
+      }
     } catch (err) {
-      console.error('Failed to load application detail:', err);
+      console.error('Failed to load application details:', err);
     } finally {
       setLoading(false);
     }
-  }, [id]);
+  };
 
   useEffect(() => {
     loadData();
-  }, [loadData]);
+  }, [id]);
 
-  const handleDownload = async (docPublicId: string) => {
+  const handleDownload = async (docPublicId: string, fileName?: string) => {
     try {
-      const res = await documentsApi.getDownloadUrl(docPublicId);
-      if (res.success && res.data?.downloadUrl) {
-        window.open(res.data.downloadUrl, '_blank');
-      }
+      await documentsApi.downloadDocument(docPublicId, fileName);
     } catch (err: any) {
-      showError(err.response?.data?.message || 'Failed to generate download URL');
+      showError(err.response?.data?.message || err.message || 'Failed to download file');
     }
   };
 
   const handleUploadDocument = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!application || !fileName.trim()) return;
+    if (!application || !selectedFile) {
+      showError('Please choose a file to upload.');
+      return;
+    }
 
     try {
       setIsUploading(true);
-      const res = await documentsApi.registerUploadedDocument({
+      const res = await documentsApi.uploadFile(selectedFile, {
         applicationId: application.id,
         documentTypeId: selectedDocTypeId,
-        originalFileName: fileName.trim(),
-        mimeType: fileName.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg',
-        fileSize: 450000,
       });
 
       if (res.success) {
-        showSuccess('Document attached to your filing dossier successfully!');
-        setFileName('');
+        showSuccess(`"${selectedFile.name}" attached to your filing dossier successfully!`);
+        setSelectedFile(null);
         loadData();
       }
     } catch (err: any) {
@@ -253,22 +272,21 @@ export const ClientApplicationDetail: React.FC = () => {
 
             <div className="flex-1">
               <input
-                type="text"
+                type="file"
                 required
-                placeholder="File name (e.g. form16_salary_fy2425.pdf)"
-                value={fileName}
-                onChange={(e) => setFileName(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-amber-500"
+                accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xls,.xlsx,.csv"
+                onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
+                className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-slate-900 focus:ring-2 focus:ring-amber-500 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-50 file:text-amber-900 hover:file:bg-amber-100 cursor-pointer"
               />
             </div>
 
             <button
               type="submit"
-              disabled={isUploading}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold transition-colors disabled:opacity-50 shrink-0"
+              disabled={isUploading || !selectedFile}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold transition-colors disabled:opacity-50 shrink-0 cursor-pointer"
             >
               <Upload className="w-4 h-4 text-amber-400" />
-              <span>{isUploading ? 'Attaching...' : 'Upload File'}</span>
+              <span>{isUploading ? 'Attaching to S3...' : 'Upload File'}</span>
             </button>
           </form>
         </div>
@@ -293,44 +311,104 @@ export const ClientApplicationDetail: React.FC = () => {
                   </td>
                 </tr>
               ) : (
-                documents.map((doc) => (
-                  <tr key={doc.id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-3.5 px-4 font-bold text-slate-900">{doc.originalFileName}</td>
-                    <td className="py-3.5 px-4 font-medium text-slate-800">
-                      {doc.documentTypeName || 'Tax File'}
-                    </td>
-                    <td className="py-3.5 px-4 text-slate-500">
-                      {new Date(doc.createdAt).toLocaleDateString()}
-                    </td>
-                    <td className="py-3.5 px-4">
-                      <span
-                        className={`inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
-                          doc.status === 'VERIFIED'
-                            ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                            : doc.status === 'REJECTED'
-                            ? 'bg-rose-50 text-rose-800 border border-rose-200'
-                            : 'bg-amber-50 text-amber-800 border border-amber-200'
-                        }`}
-                      >
-                        {doc.status.replace('_', ' ')}
-                      </span>
-                    </td>
-                    <td className="py-3.5 px-4 text-right">
-                      <button
-                        onClick={() => handleDownload(doc.publicId)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 font-bold hover:bg-slate-50 transition-colors"
-                      >
-                        <Download className="w-3.5 h-3.5 text-amber-600" />
-                        <span>Download</span>
-                      </button>
-                    </td>
-                  </tr>
-                ))
+                documents.map((doc) => {
+                  const fileName = doc.originalFileName || (doc as any).original_file_name || 'Document';
+                  const docType = doc.documentTypeName || (doc as any).document_type_name || 'Tax File';
+                  const docPubId = doc.publicId || (doc as any).public_id || String(doc.id);
+                  const uploadDate = doc.uploadedAt || (doc as any).uploaded_at || doc.createdAt || (doc as any).created_at;
+
+                  return (
+                    <tr key={doc.id || docPubId} className="hover:bg-slate-50/80 transition-colors">
+                      <td className="py-3.5 px-4 font-bold text-slate-900">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPreviewDoc({
+                              publicId: docPubId,
+                              originalFileName: fileName,
+                              documentTypeName: docType,
+                              mimeType: doc.mimeType || (doc as any).mime_type,
+                            })
+                          }
+                          className="flex items-center gap-2 hover:text-amber-700 transition-colors text-left cursor-pointer group"
+                        >
+                          <FileText className="w-4 h-4 text-amber-600 shrink-0 group-hover:scale-110 transition-transform" />
+                          <span className="truncate max-w-[180px] sm:max-w-[280px] group-hover:underline underline-offset-2">
+                            {fileName}
+                          </span>
+                        </button>
+                      </td>
+                      <td className="py-3.5 px-4 font-medium text-slate-800">
+                        <span className="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">
+                          {docType}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4 text-slate-500">
+                        {uploadDate
+                          ? new Date(uploadDate).toLocaleDateString(undefined, {
+                              year: 'numeric',
+                              month: 'short',
+                              day: 'numeric',
+                            })
+                          : 'Just now'}
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <span
+                          className={`inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
+                            doc.status === 'VERIFIED'
+                              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                              : doc.status === 'REJECTED'
+                              ? 'bg-rose-50 text-rose-800 border border-rose-200'
+                              : 'bg-amber-50 text-amber-800 border border-amber-200'
+                          }`}
+                        >
+                          {(doc.status || 'UPLOADED').replace('_', ' ')}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4 text-right">
+                        <div className="flex items-center justify-end gap-2">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setPreviewDoc({
+                                publicId: docPubId,
+                                originalFileName: fileName,
+                                documentTypeName: docType,
+                                mimeType: doc.mimeType || (doc as any).mime_type,
+                              })
+                            }
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 font-bold hover:border-amber-300 transition-colors cursor-pointer text-xs"
+                            title="Preview file"
+                          >
+                            <Eye className="w-3.5 h-3.5 text-amber-700" />
+                            <span>Preview</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDownload(docPubId, fileName)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 font-bold hover:bg-slate-50 transition-colors cursor-pointer text-xs"
+                            title="Download file"
+                          >
+                            <Download className="w-3.5 h-3.5 text-slate-500" />
+                            <span>Download</span>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
               )}
             </tbody>
           </table>
         </div>
       </div>
+
+      {/* Full Page Document Preview Modal */}
+      <DocumentPreviewModal
+        isOpen={!!previewDoc}
+        onClose={() => setPreviewDoc(null)}
+        document={previewDoc}
+      />
     </div>
   );
 };

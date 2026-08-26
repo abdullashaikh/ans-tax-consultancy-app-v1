@@ -18,6 +18,7 @@ import { ClientProtectedRoute } from './components/portal/ClientProtectedRoute';
 import { ClientLayout } from './components/portal/ClientLayout';
 import { ClientLogin } from './pages/portal/ClientLogin';
 import { ClientRegister } from './pages/portal/ClientRegister';
+import { ForgotPassword } from './pages/portal/ForgotPassword';
 import { ClientDashboard } from './pages/portal/ClientDashboard';
 import { ClientApplications } from './pages/portal/ClientApplications';
 import { ClientApplicationDetail } from './pages/portal/ClientApplicationDetail';
@@ -45,6 +46,8 @@ export const App: React.FC = () => {
             {/* Client Portal Public Auth Routes */}
             <Route path="/portal/login" element={<ClientLogin />} />
             <Route path="/portal/register" element={<ClientRegister />} />
+            <Route path="/portal/forgot-password" element={<ForgotPassword />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
 
             {/* Protected Client Self-Service Portal */}
             <Route
