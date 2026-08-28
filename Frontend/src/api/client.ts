@@ -31,15 +31,20 @@ apiClient.interceptors.response.use(
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
       try {
+        const storedRefreshToken = localStorage.getItem('ans_client_refresh_token');
         const refreshResponse = await axios.post(
           `${BASE_URL}/auth/refresh-token`,
-          {},
+          { refreshToken: storedRefreshToken || undefined },
           { withCredentials: true }
         );
 
-        if (refreshResponse.data.success && refreshResponse.data.data.accessToken) {
+        if (refreshResponse.data.success && refreshResponse.data.data?.accessToken) {
           const newToken = refreshResponse.data.data.accessToken;
+          const newRefreshToken = refreshResponse.data.data.refreshToken;
           localStorage.setItem('ans_client_token', newToken);
+          if (newRefreshToken) {
+            localStorage.setItem('ans_client_refresh_token', newRefreshToken);
+          }
 
           if (originalRequest.headers) {
             originalRequest.headers.Authorization = `Bearer ${newToken}`;
@@ -48,6 +53,7 @@ apiClient.interceptors.response.use(
         }
       } catch (refreshErr) {
         localStorage.removeItem('ans_client_token');
+        localStorage.removeItem('ans_client_refresh_token');
         localStorage.removeItem('ans_client_user');
         if (window.location.pathname.startsWith('/portal') && !window.location.pathname.includes('/login')) {
           window.location.href = '/portal/login';

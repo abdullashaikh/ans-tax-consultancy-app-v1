@@ -1,10 +1,44 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { SectionHeading } from '../shared/SectionHeading';
 import { ServiceCard } from '../services/ServiceCard';
-import servicesData from '../../data/services.json';
+import staticServicesData from '../../data/services.json';
 import { ServiceItem } from '../../types';
+import { catalogueApi } from '../../api/catalogue.api';
 
 export const ServicesGrid: React.FC = () => {
+  const [services, setServices] = useState<ServiceItem[]>(staticServicesData as ServiceItem[]);
+
+  useEffect(() => {
+    let isMounted = true;
+    catalogueApi.getServices().then((dynamicServices) => {
+      if (!isMounted || !dynamicServices || dynamicServices.length === 0) return;
+
+      const updated = (staticServicesData as ServiceItem[]).map((staticItem) => {
+        const match = dynamicServices.find((d) => d.slug === staticItem.slug);
+        if (match) {
+          return {
+            ...staticItem,
+            title: match.name || staticItem.title,
+            shortDescription: match.short_description || staticItem.shortDescription,
+            priceStarting: match.discount_price
+              ? `₹ ${Number(match.discount_price).toLocaleString('en-IN')}`
+              : match.base_price
+                ? `₹ ${Number(match.base_price).toLocaleString('en-IN')}`
+                : staticItem.priceStarting,
+          };
+        }
+        return staticItem;
+      });
+      setServices(updated);
+    }).catch(() => {
+      // Retain fallback
+    });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <section id="services" className="py-20 sm:py-28 bg-white relative overflow-hidden">
       {/* Background ambient light */}
@@ -20,7 +54,7 @@ export const ServicesGrid: React.FC = () => {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-          {(servicesData as ServiceItem[]).map((service, index) => (
+          {services.map((service, index) => (
             <ServiceCard key={service.slug} service={service} index={index} />
           ))}
         </div>

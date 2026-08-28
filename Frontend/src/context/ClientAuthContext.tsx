@@ -75,7 +75,11 @@ export const ClientAuthProvider: React.FC<{ children: ReactNode }> = ({ children
       const res = await authApi.login(credentials);
       if (res.success && res.data) {
         const { user: userData, accessToken } = res.data;
+        const refreshToken = (res.data as any).refreshToken;
         localStorage.setItem('ans_client_token', accessToken);
+        if (refreshToken) {
+          localStorage.setItem('ans_client_refresh_token', refreshToken);
+        }
         localStorage.setItem('ans_client_user', JSON.stringify(userData));
         setToken(accessToken);
         setUser(userData);
@@ -94,7 +98,11 @@ export const ClientAuthProvider: React.FC<{ children: ReactNode }> = ({ children
       const res = await authApi.verifyOtp(data);
       if (res.success && res.data && res.data.accessToken && res.data.user) {
         const { user: userData, accessToken } = res.data;
+        const refreshToken = (res.data as any).refreshToken;
         localStorage.setItem('ans_client_token', accessToken);
+        if (refreshToken) {
+          localStorage.setItem('ans_client_refresh_token', refreshToken);
+        }
         localStorage.setItem('ans_client_user', JSON.stringify(userData));
         setToken(accessToken);
         setUser(userData);
@@ -113,7 +121,11 @@ export const ClientAuthProvider: React.FC<{ children: ReactNode }> = ({ children
       const res = await authApi.register(data);
       if (res.success && res.data) {
         const { user: userData, accessToken } = res.data;
+        const refreshToken = (res.data as any).refreshToken;
         localStorage.setItem('ans_client_token', accessToken);
+        if (refreshToken) {
+          localStorage.setItem('ans_client_refresh_token', refreshToken);
+        }
         localStorage.setItem('ans_client_user', JSON.stringify(userData));
         setToken(accessToken);
         setUser(userData);
@@ -133,6 +145,7 @@ export const ClientAuthProvider: React.FC<{ children: ReactNode }> = ({ children
       console.warn('Logout error ignored:', err);
     } finally {
       localStorage.removeItem('ans_client_token');
+      localStorage.removeItem('ans_client_refresh_token');
       localStorage.removeItem('ans_client_user');
       setToken(null);
       setUser(null);

@@ -1,20 +1,55 @@
-import React from 'react';
-import { useParams, Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { ServiceDetail } from '../components/services/ServiceDetail';
 import { SEO } from '../components/shared/SEO';
 import servicesData from '../data/services.json';
 import { ServiceItem } from '../types';
 import { ArrowLeft, AlertCircle } from 'lucide-react';
 import { Button } from '../components/shared/Button';
+import { catalogueApi } from '../api/catalogue.api';
 
 export const ServicePage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
 
-  const currentService = (servicesData as ServiceItem[]).find(
+  const baseService = (servicesData as ServiceItem[]).find(
     (s) => s.slug === slug
   );
 
-  if (!currentService) {
+  const [service, setService] = useState<ServiceItem | undefined>(baseService);
+
+  useEffect(() => {
+    if (!slug) return;
+    let isMounted = true;
+
+    catalogueApi.getServiceBySlug(slug).then((dynamic) => {
+      if (!isMounted || !dynamic) return;
+
+      setService((prev) => {
+        if (!prev) return prev;
+        const dynamicPrice = dynamic.discount_price
+          ? `₹ ${Number(dynamic.discount_price).toLocaleString('en-IN')}`
+          : dynamic.base_price
+            ? `₹ ${Number(dynamic.base_price).toLocaleString('en-IN')}`
+            : prev.priceStarting;
+
+        return {
+          ...prev,
+          title: dynamic.name || prev.title,
+          shortDescription: dynamic.short_description || prev.shortDescription,
+          overview: dynamic.description || prev.overview,
+          priceStarting: dynamicPrice,
+        };
+      });
+    }).catch(() => {
+      // Retain fallback
+    });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [slug]);
+
+  if (!service) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center px-4 py-20 text-center">
         <SEO
@@ -41,28 +76,28 @@ export const ServicePage: React.FC = () => {
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    'name': `${currentService.title} - ANS Tax Consultancy`,
-    'description': currentService.overview,
+    'name': `${service.title} - ANS Tax Consultancy`,
+    'description': service.overview,
     'provider': {
       '@type': 'AccountingService',
       'name': 'ANS Tax Consultancy',
       'url': 'https://anstaxconsultancy.com/'
     },
-    'serviceType': currentService.title,
+    'serviceType': service.title,
     'areaServed': ['India', 'Dubai', 'United Arab Emirates'],
-    'url': `https://anstaxconsultancy.com/services/${currentService.slug}`
+    'url': `https://anstaxconsultancy.com/services/${service.slug}`
   };
 
   return (
     <>
       <SEO
-        title={`${currentService.title} Services | ANS Tax Consultancy`}
-        description={`${currentService.shortDescription} Professional advisory, compliance, and execution by ANS Tax Consultancy across India and Dubai.`}
-        keywords={`${currentService.title}, ANS Tax Consultancy, ${currentService.offerings.map(o => o.title).join(', ')}, Tax Services India, Dubai Advisory, Business Consultancy`}
-        canonicalPath={`/services/${currentService.slug}`}
+        title={`${service.title} Services | ANS Tax Consultancy`}
+        description={`${service.shortDescription} Professional advisory, compliance, and execution by ANS Tax Consultancy across India and Dubai.`}
+        keywords={`${service.title}, ANS Tax Consultancy, ${service.offerings.map(o => o.title).join(', ')}, Tax Services India, Dubai Advisory, Business Consultancy`}
+        canonicalPath={`/services/${service.slug}`}
         schema={serviceSchema}
       />
-      <ServiceDetail service={currentService} />
+      <ServiceDetail service={service} />
     </>
   );
 };

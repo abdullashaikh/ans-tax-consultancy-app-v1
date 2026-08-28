@@ -19,6 +19,7 @@ import { documentsApi } from '../../api/documents.api';
 import { useToast } from '../../context/ToastContext';
 import { ClientApplication, ApplicationDocument } from '../../types';
 import { DocumentPreviewModal } from '../../components/portal/DocumentPreviewModal';
+import { PayInvoiceModal } from '../../components/portal/PayInvoiceModal';
 
 const STAGES = ['SUBMITTED', 'UNDER_REVIEW', 'ASSIGNED', 'IN_PROGRESS', 'FILED', 'COMPLETED'];
 
@@ -47,6 +48,7 @@ export const ClientApplicationDetail: React.FC = () => {
   const [selectedDocTypeId, setSelectedDocTypeId] = useState<number>(1);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [isPayModalOpen, setIsPayModalOpen] = useState(false);
 
   const { showSuccess, showError } = useToast();
 
@@ -161,6 +163,14 @@ export const ClientApplicationDetail: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setIsPayModalOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-sm transition-all cursor-pointer"
+          >
+            <CreditCard className="w-3.5 h-3.5" />
+            <span>Pay Filing Fee</span>
+          </button>
           <span className="px-3 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold uppercase">
             Status: {application.status.replace('_', ' ')}
           </span>
@@ -408,6 +418,27 @@ export const ClientApplicationDetail: React.FC = () => {
         isOpen={!!previewDoc}
         onClose={() => setPreviewDoc(null)}
         document={previewDoc}
+      />
+
+      {/* Pay Filing Fee Modal */}
+      <PayInvoiceModal
+        isOpen={isPayModalOpen}
+        onClose={() => setIsPayModalOpen(false)}
+        onPaymentSuccess={loadData}
+        defaultApplicationId={application.id}
+        defaultAmount={1499}
+        applications={[
+          {
+            id: application.id,
+            applicationNumber:
+              application.referenceNumber ||
+              application.applicationNumber ||
+              application.application_number ||
+              `APP-${application.id}`,
+            serviceName: application.serviceName,
+            title: application.title,
+          },
+        ]}
       />
     </div>
   );

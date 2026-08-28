@@ -137,6 +137,7 @@ export interface ClientUser {
   email: string;
   firstName: string;
   lastName: string;
+  phone?: string;
   roles: string[];
   permissions: string[];
   clientId?: number;
@@ -188,6 +189,7 @@ export interface ClientApplication {
   publicId?: string;
   public_id?: string;
   referenceNumber?: string;
+  applicationNumber?: string;
   application_number?: string;
   serviceId?: number;
   service_id?: number;
@@ -242,10 +244,30 @@ export interface ClientInvoice {
   paymentReference: string;
   amount: number;
   currency: string;
-  status: 'PENDING' | 'SUCCESS' | 'FAILED' | 'REFUNDED';
+  status: 'CREATED' | 'PENDING' | 'SUCCESS' | 'FAILED' | 'REFUNDED' | 'CANCELLED';
   paymentGateway: string;
+  gatewayTransactionId?: string;
+  gateway_transaction_id?: string;
   paymentMethod?: string;
+  payment_method?: string;
   applicationReferenceNumber?: string;
+  applicationNumber?: string;
+  application_number?: string;
+  applicationTitle?: string;
+  application_title?: string;
   serviceName?: string;
+  clientName?: string;
+  client_name?: string;
+  clientEmail?: string;
+  client_email?: string;
+  clientPhone?: string;
+  client_phone?: string;
+  clientGstin?: string;
+  client_gstin?: string;
+  clientPan?: string;
+  client_pan?: string;
+  paidAt?: string;
+  paid_at?: string;
   createdAt: string;
+  created_at?: string;
 }
