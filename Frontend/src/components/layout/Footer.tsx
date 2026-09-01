@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import firmData from '../../data/firm.json';
 import servicesData from '../../data/services.json';
+import { analytics } from '../../utils/analytics';
 
 const LinkedinIcon = () => (
   <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -45,6 +46,7 @@ export const Footer: React.FC = () => {
     e.preventDefault();
     if (newsletterEmail) {
       setSubscribed(true);
+      analytics.formSubmission('footer_newsletter');
       setNewsletterEmail('');
       setTimeout(() => setSubscribed(false), 5000);
     }
@@ -179,20 +181,63 @@ export const Footer: React.FC = () => {
           {/* Column 3: Services (3 cols) */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="text-sm font-bold uppercase tracking-wider text-white">
-              Core Practice Areas
+              Practice Areas & Catalogue
             </h3>
             <ul className="space-y-2.5 text-sm font-medium">
-              {servicesData.map((service) => (
-                <li key={service.slug}>
-                  <Link
-                    to={`/services/${service.slug}`}
-                    className="text-slate-200 hover:text-amber-400 transition-colors flex items-center gap-1.5 group"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400/60 group-hover:bg-amber-400 transition-colors"></span>
-                    <span>{service.title}</span>
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link
+                  to="/services"
+                  className="text-amber-400 hover:text-amber-300 font-bold transition-colors flex items-center gap-1.5 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  <span>All 105+ Services Catalogue</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/india"
+                  className="text-slate-200 hover:text-amber-400 transition-colors flex items-center gap-1.5 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400/60 group-hover:bg-amber-400 transition-colors"></span>
+                  <span>🇮🇳 India Practice (GST, ITR, MCA)</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/uae"
+                  className="text-slate-200 hover:text-amber-400 transition-colors flex items-center gap-1.5 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400/60 group-hover:bg-amber-400 transition-colors"></span>
+                  <span>🇦🇪 UAE Practice (Corporate Tax, VAT)</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/india/gst-registration"
+                  className="text-slate-200 hover:text-amber-400 transition-colors flex items-center gap-1.5 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400/60 group-hover:bg-amber-400 transition-colors"></span>
+                  <span>GST Registration</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/india/private-limited-company-registration"
+                  className="text-slate-200 hover:text-amber-400 transition-colors flex items-center gap-1.5 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400/60 group-hover:bg-amber-400 transition-colors"></span>
+                  <span>Company Registration</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/uae/corporate-tax-registration"
+                  className="text-slate-200 hover:text-amber-400 transition-colors flex items-center gap-1.5 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400/60 group-hover:bg-amber-400 transition-colors"></span>
+                  <span>UAE Corporate Tax Registration</span>
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -204,7 +249,8 @@ export const Footer: React.FC = () => {
             <div className="space-y-3 text-sm">
               <a
                 href={`tel:${firmData.phone}`}
-                className="flex items-start gap-2.5 hover:text-amber-400 transition-colors group text-slate-200 font-semibold"
+                onClick={() => analytics.callClick(firmData.phone, 'footer')}
+                className="flex items-start gap-2.5 hover:text-amber-400 transition-colors group text-slate-200 font-semibold focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none rounded"
               >
                 <Phone className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
                 <span>{firmData.phone}</span>

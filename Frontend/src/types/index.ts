@@ -34,6 +34,137 @@ export interface ServicePackage {
   features: string[];
 }
 
+// ==========================================
+// DYNAMIC 105 SOM SERVICE TYPES (PHASE 3)
+// ==========================================
+
+export interface PublicServiceCategory {
+  id: number;
+  name: string;
+  slug: string;
+  region?: 'INDIA' | 'UAE' | 'GLOBAL';
+  description?: string | null;
+  icon?: string | null;
+  displayOrder?: number;
+  serviceCount?: number;
+}
+
+export interface PublicServicePricing {
+  basePrice: number | string | null;
+  promoPrice?: number | string | null;
+  effectivePrice: number | string;
+  currency: string;
+  billingPeriod: string;
+  pricingType: 'FIXED' | 'STARTING_FROM' | 'CUSTOM_QUOTE' | string;
+  notes?: string | null;
+  exclusions?: string[];
+}
+
+export interface PublicServiceDocument {
+  id?: number;
+  name: string;
+  description?: string | null;
+  isRequired?: boolean;
+  displayOrder?: number;
+}
+
+export interface PublicServiceProcessStep {
+  id?: number;
+  step?: number;
+  stepNumber?: number;
+  title: string;
+  description: string;
+}
+
+export interface PublicServiceFaq {
+  id?: number;
+  question: string;
+  answer: string;
+  displayOrder?: number;
+}
+
+export interface PublicRelatedService {
+  id: number;
+  name: string;
+  slug: string;
+  region: 'INDIA' | 'UAE';
+  short_description?: string;
+  base_price?: number | string | null;
+  discount_price?: number | string | null;
+  promo_price?: number | string | null;
+  currency?: string;
+}
+
+export interface PublicServiceCTA {
+  text: string;
+  link: string;
+  type: string;
+}
+
+export interface PublicServiceSEO {
+  title: string | null;
+  metaDescription: string | null;
+  h1: string | null;
+}
+
+export interface PublicServiceContent {
+  overview: string | null;
+  eligibility: string | null;
+  documents: PublicServiceDocument[] | string[];
+  deliverables: string[];
+  process: PublicServiceProcessStep[];
+  turnaround: string | null;
+}
+
+export interface PublicServiceDetail {
+  id: number;
+  somNumber?: number | null;
+  name: string;
+  slug: string;
+  region: 'INDIA' | 'UAE';
+  category: {
+    id: number;
+    name: string;
+    slug: string;
+  };
+  shortDescription: string | null;
+  description: string | null;
+  featured: boolean;
+  pricing: PublicServicePricing;
+  content: PublicServiceContent;
+  seo: PublicServiceSEO;
+  faqs: PublicServiceFaq[];
+  relatedServices: PublicRelatedService[];
+  cta: PublicServiceCTA;
+}
+
+export interface PublicServiceListItem {
+  id: number;
+  som_number?: number | null;
+  category_id: number;
+  category_name?: string;
+  category_slug?: string;
+  name: string;
+  slug: string;
+  region: 'INDIA' | 'UAE';
+  icon?: string | null;
+  short_description?: string | null;
+  description?: string | null;
+  turnaround?: string | null;
+  processing_time?: string | null;
+  base_price: number | string | null;
+  discount_price?: number | string | null;
+  promo_price?: number | string | null;
+  currency: string;
+  billing_period?: string;
+  pricing_mode?: string;
+  pricing_notes?: string | null;
+  is_active: boolean;
+  is_featured?: boolean;
+  display_order: number;
+  created_at?: string;
+}
+
 export interface MasterServiceItem {
   id: number;
   slug: string;

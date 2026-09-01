@@ -1,158 +1,260 @@
 import { apiClient } from './client';
-import fallbackServicesData from '../data/services.json';
+import {
+  PublicServiceCategory,
+  PublicServiceDetail,
+  PublicServiceListItem,
+} from '../types';
+import {
+  FALLBACK_105_SERVICES,
+  FALLBACK_105_CATEGORIES,
+} from '../data/som105CatalogueFallback';
 import fallbackFirmData from '../data/firm.json';
 import fallbackAboutData from '../data/about.json';
 
-export interface DynamicCategory {
-  id: number;
-  name: string;
-  slug: string;
-  description: string | null;
-  icon: string | null;
-  display_order: number;
-  is_active: boolean;
-}
-
-export interface DynamicService {
-  id: number;
-  category_id: number;
-  name: string;
-  slug: string;
-  icon: string | null;
-  short_description: string | null;
-  description: string | null;
-  features?: any;
-  eligibility: string | null;
-  documents_required_description: string | null;
-  processing_time: string | null;
-  base_price: string | number | null;
-  discount_price: string | number | null;
-  currency: string;
-  is_active: boolean;
-  is_featured?: boolean;
-  display_order: number;
-  category_name?: string;
-  category_slug?: string;
+export interface ServiceQueryParams {
+  categoryId?: number;
+  categorySlug?: string;
+  region?: string;
+  search?: string;
+  featured?: boolean;
+  page?: number;
+  limit?: number;
+  all?: boolean;
 }
 
 export const catalogueApi = {
-  async getCategories(): Promise<DynamicCategory[]> {
+  /**
+   * Fetch active categories (optionally filtered by region)
+   */
+  async getCategories(params?: { activeOnly?: boolean; region?: string }): Promise<PublicServiceCategory[]> {
     try {
-      const response = await apiClient.get('/services/categories');
-      if (response.data.success && Array.isArray(response.data.data)) {
-        return response.data.data;
+      const response = await apiClient.get('/services/categories', {
+        params: {
+          activeOnly: params?.activeOnly !== false,
+          region: params?.region,
+        },
+      });
+
+      if (response.data?.success && Array.isArray(response.data.data) && response.data.data.length > 0) {
+        return response.data.data.map((c: any) => ({
+          id: c.id,
+          name: c.name,
+          slug: c.slug,
+          region: c.region,
+          description: c.description,
+          icon: c.icon,
+          displayOrder: c.display_order,
+          serviceCount: Number(c.service_count || 0),
+        }));
       }
-    } catch {
-      // Fallback
+    } catch (err) {
+      console.warn('Failed to load categories from API, using authoritative fallback', err);
     }
-    // Static fallback categories
-    return [
-      { id: 1, name: 'Tax & Compliance', slug: 'tax-compliance', description: null, icon: 'Receipt', display_order: 1, is_active: true },
-      { id: 2, name: 'GST & Indirect Tax', slug: 'gst-indirect-tax', description: null, icon: 'FileCheck', display_order: 2, is_active: true },
-      { id: 3, name: 'Corporate & Legal', slug: 'corporate-legal', description: null, icon: 'Building2', display_order: 3, is_active: true },
-      { id: 4, name: 'Accounting & Payroll', slug: 'accounting-payroll', description: null, icon: 'Calculator', display_order: 4, is_active: true },
-      { id: 5, name: 'Audit & Assurance', slug: 'audit-assurance', description: null, icon: 'ShieldCheck', display_order: 5, is_active: true },
-      { id: 6, name: 'Business Advisory', slug: 'business-advisory', description: null, icon: 'TrendingUp', display_order: 6, is_active: true },
-    ];
+
+    // Authoritative 105 SOM categories fallback
+    if (params?.region) {
+      const reg = params.region.toUpperCase();
+      return FALLBACK_105_CATEGORIES.filter((c) => !c.region || c.region === reg || c.region === 'GLOBAL');
+    }
+    return FALLBACK_105_CATEGORIES;
   },
 
-  async getServices(categoryId?: number): Promise<DynamicService[]> {
+  /**
+   * Fetch services list with search, category, region filters
+   */
+  async getServices(params?: ServiceQueryParams): Promise<{ services: PublicServiceListItem[]; total: number }> {
     try {
-      const params = categoryId ? { categoryId } : {};
       const response = await apiClient.get('/services', { params });
-      if (response.data.success && Array.isArray(response.data.data) && response.data.data.length > 0) {
-        return response.data.data;
+      if (response.data?.success && Array.isArray(response.data.data) && response.data.data.length > 0) {
+        return {
+          services: response.data.data,
+          total: response.data.meta?.total || response.data.data.length,
+        };
       }
-    } catch {
-      // Fallback
+    } catch (err) {
+      console.warn('Failed to load services from API, using authoritative fallback', err);
     }
 
-    // Fallback mapped from local services.json
-    return (fallbackServicesData as any[]).map((s, idx) => ({
-      id: idx + 1,
-      category_id: 1,
-      name: s.title || s.name,
-      slug: s.slug,
-      icon: s.icon || 'Receipt',
-      short_description: s.shortDescription || s.short_description,
-      description: s.overview || s.description,
-      features: s.packages || s.offerings,
-      eligibility: s.whyItMatters || null,
-      documents_required_description: null,
-      processing_time: '3-7 working days',
-      base_price: s.priceStarting ? s.priceStarting.replace(/[^\d]/g, '') : '999',
-      discount_price: null,
-      currency: 'INR',
-      is_active: true,
-      is_featured: idx < 6,
-      display_order: idx + 1,
-      category_name: 'Tax & Compliance',
-      category_slug: 'tax-compliance',
-    }));
+    // Authoritative 105 SOM Services Fallback with full filtering
+    let list: PublicServiceListItem[] = [...FALLBACK_105_SERVICES];
+
+    // Apply Region filter
+    if (params?.region && params.region.toUpperCase() !== 'ALL') {
+      const reg = params.region.toUpperCase();
+      list = list.filter((s) => s.region === reg);
+    }
+
+    // Apply Category filter
+    if (params?.categorySlug && params.categorySlug !== 'ALL') {
+      list = list.filter((s) => s.category_slug === params.categorySlug);
+    }
+
+    // Apply Search filter
+    if (params?.search && params.search.trim()) {
+      const q = params.search.toLowerCase().trim();
+      list = list.filter(
+        (s) =>
+          (s.name || '').toLowerCase().includes(q) ||
+          (s.slug || '').toLowerCase().includes(q) ||
+          (s.short_description || '').toLowerCase().includes(q) ||
+          (s.category_name || '').toLowerCase().includes(q)
+      );
+    }
+
+    return { services: list, total: list.length };
   },
 
-  async getServiceBySlug(slug: string): Promise<DynamicService | null> {
+  /**
+   * Fetch complete Section 14 service detail by region and slug
+   */
+  async getServiceByRegionAndSlug(region: string, slug: string): Promise<PublicServiceDetail | null> {
+    const cleanSlug = decodeURIComponent(slug || '').replace(/^\/+|\/+$/g, '').trim().toLowerCase();
+    const normalizedReg = (region || 'INDIA').toUpperCase();
+    const normalizedRegion = normalizedReg.toLowerCase();
+
+    try {
+      const response = await apiClient.get(`/services/${normalizedRegion}/${cleanSlug}`);
+
+      if (response.data?.success && response.data.data) {
+        return response.data.data as PublicServiceDetail;
+      }
+    } catch (err: any) {
+      console.warn(`API lookup for /services/${normalizedRegion}/${cleanSlug} failed, using authoritative 105 dataset:`, err);
+    }
+
+    // Fallback Section 14 item lookup from 105 catalogue
+    let match = FALLBACK_105_SERVICES.find(
+      (s) => (s.region || '').toUpperCase() === normalizedReg && (s.slug || '').toLowerCase() === cleanSlug
+    );
+
+    // If not matched strictly by region, try finding by slug alone
+    if (!match) {
+      match = FALLBACK_105_SERVICES.find(
+        (s) => (s.slug || '').toLowerCase() === cleanSlug
+      );
+    }
+
+    if (!match) return null;
+
+    const isCustomQuote =
+      match.pricing_mode === 'CUSTOM_QUOTE' ||
+      match.base_price === null ||
+      match.som_number === 105;
+
+    const detail: PublicServiceDetail = {
+      id: match.id,
+      somNumber: match.som_number,
+      name: match.name,
+      slug: match.slug,
+      region: match.region,
+      category: {
+        id: match.category_id || 1,
+        name: match.category_name || 'General',
+        slug: match.category_slug || 'general',
+      },
+      shortDescription: match.short_description || null,
+      description: match.description || null,
+      featured: Boolean(match.is_featured),
+      pricing: {
+        basePrice: match.base_price,
+        promoPrice: match.promo_price,
+        effectivePrice: isCustomQuote
+          ? 'Price to be discussed on call'
+          : match.promo_price || match.base_price || 0,
+        currency: match.currency,
+        billingPeriod: match.billing_period || 'one-time',
+        pricingType: isCustomQuote ? 'CUSTOM_QUOTE' : (match.pricing_mode || 'FIXED'),
+        notes: match.pricing_notes,
+      },
+      content: {
+        overview: match.description || match.short_description || null,
+        eligibility: 'All compliant business entities and individuals.',
+        turnaround: match.turnaround || '3-7 working days',
+        deliverables: ['Statutory Certificate / Filing Acknowledgment', 'Compliance Verification Report'],
+        process: [
+          { step: 1, title: 'Document Collection', description: 'Submit required KYC and regulatory papers' },
+          { step: 2, title: 'Verification & Preparation', description: 'Chartered accountant inspection & application filing' },
+          { step: 3, title: 'Certificate Delivery', description: 'Final approval from statutory authority' },
+        ],
+        documents: [
+          { name: 'PAN / Passport / Trade License' },
+          { name: 'Address Proof / Office Utility Bill' },
+        ],
+      },
+      faqs: [
+        { question: 'What is the processing time?', answer: match.turnaround || '3-7 working days' },
+      ],
+      relatedServices: FALLBACK_105_SERVICES.filter(
+        (s) => s.region === match.region && s.id !== match.id && s.category_slug === match.category_slug
+      )
+        .slice(0, 3)
+        .map((s) => ({
+          id: s.id,
+          name: s.name,
+          slug: s.slug,
+          region: s.region,
+          short_description: s.short_description || undefined,
+          base_price: s.base_price,
+          promo_price: s.promo_price,
+          currency: s.currency,
+        })),
+      seo: {
+        title: `${match.name} | ANS Tax Consultancy`,
+        metaDescription: match.short_description || match.name,
+        h1: match.name,
+      },
+      cta: {
+        text: 'Book Consultation',
+        link: '#consult',
+        type: 'CONSULTATION',
+      },
+    };
+
+    return detail;
+  },
+
+  /**
+   * Legacy lookup fallback by slug alone
+   */
+  async getServiceBySlug(slug: string): Promise<PublicServiceListItem | null> {
     try {
       const response = await apiClient.get(`/services/${slug}`);
-      if (response.data.success && response.data.data) {
+      if (response.data?.success && response.data.data) {
         return response.data.data;
       }
-    } catch {
-      // Fallback
+    } catch (err) {
+      console.warn(`Failed to fetch service for slug: ${slug}`, err);
     }
-
-    const fallback = (fallbackServicesData as any[]).find((s) => s.slug === slug);
-    if (!fallback) return null;
-    return {
-      id: 1,
-      category_id: 1,
-      name: fallback.title || fallback.name,
-      slug: fallback.slug,
-      icon: fallback.icon || 'Receipt',
-      short_description: fallback.shortDescription,
-      description: fallback.overview || fallback.description,
-      features: fallback.packages || fallback.offerings,
-      eligibility: fallback.whyItMatters || null,
-      documents_required_description: null,
-      processing_time: '3-7 working days',
-      base_price: fallback.priceStarting ? fallback.priceStarting.replace(/[^\d]/g, '') : '999',
-      discount_price: null,
-      currency: 'INR',
-      is_active: true,
-      is_featured: true,
-      display_order: 1,
-    };
+    const clean = slug.toLowerCase();
+    return FALLBACK_105_SERVICES.find((s) => s.slug.toLowerCase() === clean) || null;
   },
 
+  /**
+   * Search services
+   */
+  async searchServices(query: string, region?: string): Promise<PublicServiceListItem[]> {
+    const res = await this.getServices({ search: query.trim(), region, limit: 50 });
+    return res.services;
+  },
+
+  /**
+   * Fetch CMS website content
+   */
   async getWebsiteContent(sectionKey?: string): Promise<Record<string, string>> {
     try {
       const params = sectionKey ? { section: sectionKey } : {};
       const response = await apiClient.get('/cms/content', { params });
-      if (response.data.success && response.data.data?.grouped) {
+      if (response.data?.success && response.data.data?.grouped) {
         const grouped = response.data.data.grouped;
         if (sectionKey && grouped[sectionKey]) {
           return grouped[sectionKey];
         }
-        // Flatten or return section
         return grouped[sectionKey || 'hero'] || {};
       }
     } catch {
       // Fallback
     }
 
-    if (sectionKey === 'about') {
-      return {
-        headline: (fallbackAboutData as any).headline || 'A Decade of Financial Stewardship & Integrity',
-        story: (fallbackAboutData as any).story || '',
-        experience_years: '10+',
-        clients_count: '2,500+',
-      };
-    }
-
-    return {
-      phone: (fallbackFirmData as any).phone || '+91-7041512939',
-      email: (fallbackFirmData as any).email || 'info@anstaxconsultancy.com',
-      address: (fallbackFirmData as any).address || 'East Delhi, Delhi, India',
-    };
+    return {};
   },
 };

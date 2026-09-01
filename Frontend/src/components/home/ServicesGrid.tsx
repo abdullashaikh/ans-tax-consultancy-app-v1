@@ -10,9 +10,10 @@ export const ServicesGrid: React.FC = () => {
 
   useEffect(() => {
     let isMounted = true;
-    catalogueApi.getServices().then((dynamicServices) => {
-      if (!isMounted || !dynamicServices || dynamicServices.length === 0) return;
+    catalogueApi.getServices({ featured: true }).then((res) => {
+      if (!isMounted || !res?.services || res.services.length === 0) return;
 
+      const dynamicServices = res.services;
       const updated = (staticServicesData as ServiceItem[]).map((staticItem) => {
         const match = dynamicServices.find((d) => d.slug === staticItem.slug);
         if (match) {
@@ -57,6 +58,17 @@ export const ServicesGrid: React.FC = () => {
           {services.map((service, index) => (
             <ServiceCard key={service.slug} service={service} index={index} />
           ))}
+        </div>
+
+        {/* View Complete Catalogue CTA */}
+        <div className="mt-12 text-center">
+          <a
+            href="/services"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 text-white font-bold text-xs sm:text-sm transition-all shadow-md group"
+          >
+            <span>Explore All 105+ Services Across India & UAE Practice</span>
+            <span className="group-hover:translate-x-1 transition-transform">→</span>
+          </a>
         </div>
       </div>
     </section>

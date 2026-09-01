@@ -16,6 +16,7 @@ import { documentsApi } from '../../api/documents.api';
 import { useToast } from '../../context/ToastContext';
 import { ApplicationDocument, ClientApplication } from '../../types';
 import { DocumentPreviewModal } from '../../components/portal/DocumentPreviewModal';
+import { analytics } from '../../utils/analytics';
 
 const DEFAULT_DOC_TYPES = [
   { id: 1, name: 'PAN Card', code: 'PAN' },
@@ -175,6 +176,10 @@ export const ClientDocuments: React.FC = () => {
         showSuccess(`"${selectedFile.name}" uploaded successfully to secure AWS S3 storage!`);
         setSelectedFile(null);
         if (fileInputRef.current) fileInputRef.current.value = '';
+
+        // Standardized conversion event: document_upload (Zero PII)
+        const targetDocType = docTypes.find((d) => d.id === Number(selectedDocTypeId));
+        analytics.documentUpload(targetDocType?.name || 'Tax Document', String(selectedAppId || 'General'));
 
         // Immediately refresh list
         await loadData();

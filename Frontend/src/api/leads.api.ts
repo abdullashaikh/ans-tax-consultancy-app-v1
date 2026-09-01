@@ -5,6 +5,7 @@ export interface LeadSubmission {
   name: string;
   email: string;
   phone?: string;
+  serviceId?: number;
   serviceInterest?: string;
   businessType?: string;
   annualTurnover?: string;

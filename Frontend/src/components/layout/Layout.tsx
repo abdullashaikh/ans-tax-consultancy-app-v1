@@ -17,7 +17,7 @@ export const Layout: React.FC = () => {
       <Header />
 
       {/* Main Page Body (offset for fixed header) */}
-      <main className="flex-grow pt-16 md:pt-24 bg-[#f8fafc]">
+      <main id="main-content" tabIndex={-1} className="flex-grow pt-16 md:pt-24 bg-[#f8fafc] focus:outline-none">
         <Outlet />
       </main>
 

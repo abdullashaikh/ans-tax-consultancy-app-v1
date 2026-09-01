@@ -90,7 +90,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
       {/* Action Footer */}
       <div className="mt-6 pt-4 border-t border-slate-100">
         <Link
-          to={`/services/${service.slug}`}
+          to={`/${(service.country || 'india').toLowerCase()}/${service.slug}`}
           className="inline-flex items-center justify-between w-full text-xs sm:text-sm font-bold text-amber-700 group-hover:text-amber-800 transition-colors"
         >
           <span>View Packages & Pricing</span>

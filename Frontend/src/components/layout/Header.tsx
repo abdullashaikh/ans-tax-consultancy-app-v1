@@ -74,6 +74,14 @@ export const Header: React.FC = () => {
 
   return (
     <>
+      {/* Accessible Skip to Main Content Landmark Link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-amber-500 focus:text-slate-950 focus:font-extrabold focus:text-xs focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-2 focus:ring-slate-900"
+      >
+        Skip to main content
+      </a>
+
       <header className="fixed top-0 left-0 right-0 z-40 transition-all duration-300">
         {/* Top Executive Info Bar */}
         <div className="bg-[#0b1429] text-xs text-slate-200 hidden sm:block border-b border-slate-800">
@@ -196,39 +204,86 @@ export const Header: React.FC = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.98 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute top-full left-1/2 -translate-x-1/2 w-96 pt-2 z-50"
+                      className="absolute top-full left-1/2 -translate-x-1/2 w-[420px] pt-2 z-50"
                     >
-                      <div className="rounded-2xl bg-white border border-slate-200 p-3.5 shadow-2xl ring-1 ring-black/5">
-                        <div className="p-2 border-b border-slate-100 mb-2">
-                          <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
-                            Core Practice Areas
-                          </p>
-                        </div>
-                        <div className="space-y-1">
-                          {servicesData.map((service) => (
-                            <Link
-                              key={service.slug}
-                              to={`/services/${service.slug}`}
-                              className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 group transition-all"
-                            >
-                              <div className="p-2 rounded-lg bg-amber-50 border border-amber-200 group-hover:bg-amber-100 group-hover:scale-105 transition-all shrink-0">
-                                {serviceIcons[service.slug] || <Sparkles className="w-5 h-5 text-amber-600" />}
+                      <div className="rounded-2xl bg-white border border-slate-200 p-4 shadow-2xl ring-1 ring-black/5 space-y-3">
+                        {/* Regional Practice Switchers */}
+                        <div className="grid grid-cols-2 gap-2 pb-3 border-b border-slate-100">
+                          <Link
+                            to="/india"
+                            onClick={() => setServicesDropdownOpen(false)}
+                            className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200/80 hover:border-amber-200 transition-all group"
+                          >
+                            <span className="text-base">🇮🇳</span>
+                            <div>
+                              <div className="text-xs font-bold text-slate-900 group-hover:text-amber-800">
+                                India Practice
                               </div>
-                              <div>
-                                <div className="text-sm font-bold text-slate-900 group-hover:text-amber-700 transition-colors flex items-center gap-1.5">
-                                  <span>{service.title}</span>
-                                  <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all text-amber-600" />
-                                </div>
-                                <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">
-                                  {service.shortDescription}
-                                </p>
+                              <p className="text-[10px] text-slate-500">GST, ITR, MCA (INR)</p>
+                            </div>
+                          </Link>
+
+                          <Link
+                            to="/uae"
+                            onClick={() => setServicesDropdownOpen(false)}
+                            className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200/80 hover:border-amber-200 transition-all group"
+                          >
+                            <span className="text-base">🇦🇪</span>
+                            <div>
+                              <div className="text-xs font-bold text-slate-900 group-hover:text-amber-800">
+                                UAE Practice
                               </div>
-                            </Link>
-                          ))}
+                              <p className="text-[10px] text-slate-500">Corporate Tax & VAT (AED)</p>
+                            </div>
+                          </Link>
                         </div>
 
-                        <div className="mt-3 pt-3 border-t border-slate-100 px-2 flex items-center justify-between text-xs">
-                          <span className="text-slate-600 font-medium">Need custom advisory?</span>
+                        {/* Top Practice Areas */}
+                        <div className="space-y-1">
+                          <div className="flex items-center justify-between px-1 py-0.5">
+                            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                              Featured Practice Areas
+                            </span>
+                            <Link
+                              to="/services"
+                              onClick={() => setServicesDropdownOpen(false)}
+                              className="text-[11px] font-bold text-amber-700 hover:text-amber-800 flex items-center gap-0.5"
+                            >
+                              <span>All 105+ Services</span>
+                              <ArrowRight className="w-3 h-3" />
+                            </Link>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-1.5 pt-1">
+                            {[
+                              { label: 'GST Services', path: '/services?category=gst', flag: '🇮🇳' },
+                              { label: 'Income Tax (ITR)', path: '/services?category=income-tax', flag: '🇮🇳' },
+                              { label: 'Company Setup', path: '/services?category=registration', flag: '🇮🇳' },
+                              { label: 'Trademark & IP', path: '/services?category=trademark', flag: '🇮🇳' },
+                              { label: 'UAE Corporate Tax', path: '/services?category=uae-tax', flag: '🇦🇪' },
+                              { label: 'UAE VAT Returns', path: '/services?category=uae-vat', flag: '🇦🇪' },
+                              { label: 'Accounting & Payroll', path: '/services?category=accounting', flag: '🇮🇳' },
+                              { label: 'E-Commerce Tax', path: '/services?category=ecommerce', flag: '🇮🇳' },
+                            ].map((item, idx) => (
+                              <Link
+                                key={idx}
+                                to={item.path}
+                                onClick={() => setServicesDropdownOpen(false)}
+                                className="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 text-xs font-semibold text-slate-700 hover:text-amber-700 transition-colors"
+                              >
+                                <span className="flex items-center gap-1.5">
+                                  <span className="text-xs">{item.flag}</span>
+                                  <span>{item.label}</span>
+                                </span>
+                                <ArrowRight className="w-3 h-3 text-slate-300 group-hover:text-amber-600" />
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Dropdown Footer */}
+                        <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                          <span className="text-slate-500 font-medium">Need bespoke advisory?</span>
                           <button
                             onClick={() => {
                               setServicesDropdownOpen(false);
@@ -429,11 +484,11 @@ export const Header: React.FC = () => {
                 <div className="rounded-xl bg-slate-50 border border-slate-200 overflow-hidden">
                   <button
                     onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                    className="w-full flex items-center justify-between px-4 py-3 text-sm font-bold text-slate-900"
+                    className="w-full flex items-center justify-between px-4 py-3 text-sm font-bold text-slate-900 cursor-pointer"
                   >
                     <span className="flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-amber-600" />
-                      Our 4 Core Practice Areas
+                      Services & Practice Areas
                     </span>
                     <ChevronDown
                       className={`w-4 h-4 transition-transform duration-300 ${
@@ -450,18 +505,32 @@ export const Header: React.FC = () => {
                         exit={{ height: 0, opacity: 0 }}
                         className="px-3 pb-3 space-y-1.5 border-t border-slate-200 pt-2"
                       >
-                        {servicesData.map((s) => (
-                          <Link
-                            key={s.slug}
-                            to={`/services/${s.slug}`}
-                            className="flex items-center gap-3 p-2.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-amber-800 hover:bg-amber-50 bg-white border border-slate-100"
-                          >
-                            <div className="p-1.5 rounded-md bg-amber-50 text-amber-600">
-                              {serviceIcons[s.slug]}
-                            </div>
-                            <span>{s.title}</span>
-                          </Link>
-                        ))}
+                        <Link
+                          to="/services"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex items-center justify-between p-2.5 rounded-lg text-xs font-bold text-slate-900 bg-amber-50 border border-amber-200"
+                        >
+                          <span>🌟 Complete 105+ Services Catalogue</span>
+                          <ArrowRight className="w-3.5 h-3.5 text-amber-700" />
+                        </Link>
+
+                        <Link
+                          to="/india"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex items-center justify-between p-2.5 rounded-lg text-xs font-semibold text-slate-700 bg-white border border-slate-100 hover:bg-slate-50"
+                        >
+                          <span>🇮🇳 India Practice (GST, ITR, ROC)</span>
+                          <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                        </Link>
+
+                        <Link
+                          to="/uae"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex items-center justify-between p-2.5 rounded-lg text-xs font-semibold text-slate-700 bg-white border border-slate-100 hover:bg-slate-50"
+                        >
+                          <span>🇦🇪 UAE Practice (Corporate Tax, VAT)</span>
+                          <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                        </Link>
                       </motion.div>
                     )}
                   </AnimatePresence>

@@ -14,6 +14,7 @@ import { useToast } from '../../context/ToastContext';
 import { useClientAuth } from '../../context/ClientAuthContext';
 import { TaxInvoiceModal } from './TaxInvoiceModal';
 import { ClientInvoice } from '../../types';
+import { analytics } from '../../utils/analytics';
 
 interface PayInvoiceModalProps {
   isOpen: boolean;
@@ -75,6 +76,13 @@ export const PayInvoiceModal: React.FC<PayInvoiceModalProps> = ({
     try {
       setIsProcessing(true);
 
+      // Standardized conversion event: checkout_start (Zero PII)
+      analytics.checkoutStart({
+        amount: Number(amount),
+        currency: 'INR',
+        serviceName: selectedApp?.serviceName || selectedApp?.title || 'Tax Advisory & Compliance Engagement',
+      });
+
       await initiateRazorpayCheckout({
         amount: Number(amount),
         currency: 'INR',
@@ -110,6 +118,13 @@ export const PayInvoiceModal: React.FC<PayInvoiceModalProps> = ({
             paidAt: new Date().toISOString(),
             createdAt: new Date().toISOString(),
           };
+
+          // Standardized conversion event: payment_complete (Zero PII)
+          analytics.paymentComplete({
+            amount: totalAmount,
+            currency: 'INR',
+            invoiceNumber: invoiceData.paymentReference,
+          });
 
           setCompletedInvoice(invoiceData);
           onPaymentSuccess?.();

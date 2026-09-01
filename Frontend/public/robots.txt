@@ -1,4 +1,26 @@
 User-agent: *
 Allow: /
+Allow: /services
+Allow: /services/
+Allow: /india
+Allow: /india/
+Allow: /uae
+Allow: /uae/
+Allow: /about
+Allow: /contact
+Allow: /calculator
+Allow: /track
 
-Sitemap: https://anstaxconsultancy.com/sitemap.xml
+# Private Portal & Administrative areas (strictly non-indexed)
+Disallow: /admin
+Disallow: /admin/
+Disallow: /portal
+Disallow: /portal/
+Disallow: /login
+Disallow: /client-portal
+Disallow: /api
+Disallow: /api/
+
+Sitemap: https://www.anstaxconsultancy.com/sitemap.xml
+Sitemap: https://www.anstaxconsultancy.com/service-sitemap.xml
+Sitemap: https://www.anstaxconsultancy.com/resource-sitemap.xml

@@ -7,10 +7,11 @@ export interface SEOProps {
   canonicalPath?: string;
   ogType?: string;
   ogImage?: string;
+  noindex?: boolean;
   schema?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const BASE_URL = 'https://anstaxconsultancy.com';
+const BASE_URL = 'https://www.anstaxconsultancy.com';
 const DEFAULT_TITLE = 'ANS Tax Consultancy | Tax & Accounting Services in India & Dubai';
 const DEFAULT_DESCRIPTION = 'ANS Tax Consultancy provides professional tax, GST, accounting and business consultancy services across India and Dubai.';
 const DEFAULT_KEYWORDS = 'ANS Tax Consultancy, Tax Consultancy, Income Tax, GST, Accounting, Tax Filing, Business Consultancy, Dubai Tax Consultancy, India Tax Consultancy, Auditing, Virtual CFO';
@@ -23,6 +24,7 @@ export const SEO: React.FC<SEOProps> = ({
   canonicalPath = '',
   ogType = 'website',
   ogImage = DEFAULT_IMAGE,
+  noindex = false,
   schema,
 }) => {
   useEffect(() => {
@@ -40,15 +42,22 @@ export const SEO: React.FC<SEOProps> = ({
       element.setAttribute('content', content);
     };
 
-    // 2. Primary Meta Tags
+    // 2. Primary Meta Tags & Indexability
     setMetaTag('name', 'title', title);
     setMetaTag('name', 'description', description);
     setMetaTag('name', 'keywords', keywords);
-    setMetaTag('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+    setMetaTag(
+      'name',
+      'robots',
+      noindex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
 
-    // 3. Canonical URL
-    const cleanPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
-    const canonicalUrl = canonicalPath === '' ? `${BASE_URL}/` : `${BASE_URL}${cleanPath}`;
+    // 3. Clean Self-Referencing Canonical URL (strip query parameters & hashes)
+    const rawPath = canonicalPath.split('?')[0].split('#')[0];
+    const normalizedPath = rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
+    const canonicalUrl = rawPath === '' ? `${BASE_URL}/` : `${BASE_URL}${normalizedPath.endsWith('/') ? normalizedPath : `${normalizedPath}/`}`;
     
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {

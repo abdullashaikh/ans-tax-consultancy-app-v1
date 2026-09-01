@@ -16,9 +16,9 @@ import {
 import { SectionHeading } from '../components/shared/SectionHeading';
 import { Button } from '../components/shared/Button';
 import { SEO } from '../components/shared/SEO';
+import { analytics } from '../utils/analytics';
 import firmData from '../data/firm.json';
 import servicesData from '../data/services.json';
-
 import { leadsApi } from '../api/leads.api';
 
 const contactFaqs = [
@@ -45,6 +45,7 @@ export const Contact: React.FC = () => {
     service: servicesData[0]?.slug || 'accounting',
     turnover: 'Under ₹5 Cr',
     message: '',
+    website_hp: '', // Honeypot field for bot spam prevention
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -55,7 +56,7 @@ export const Contact: React.FC = () => {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
     'name': 'Contact ANS Tax Consultancy',
-    'url': 'https://anstaxconsultancy.com/contact',
+    'url': 'https://www.anstaxconsultancy.com/contact',
     'mainEntity': {
       '@type': 'AccountingService',
       'name': 'ANS Tax Consultancy',
@@ -81,6 +82,13 @@ export const Contact: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // 1. Anti-spam Bot Honeypot Check
+    if (formData.website_hp && formData.website_hp.trim().length > 0) {
+      setIsSubmitted(true);
+      return;
+    }
+
     setIsSubmitting(true);
     setErrorMessage(null);
 
@@ -95,6 +103,9 @@ export const Contact: React.FC = () => {
       });
 
       setIsSubmitted(true);
+
+      // Standardized analytics event
+      analytics.formSubmission('contact_page', formData.service);
     } catch (err: any) {
       setErrorMessage(
         err.response?.data?.message || err.message || 'Failed to submit inquiry. Please try again.'
@@ -262,6 +273,20 @@ export const Contact: React.FC = () => {
                     </p>
 
                     <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
+                      {/* Bot Honeypot */}
+                      <div className="hidden" aria-hidden="true" tabIndex={-1}>
+                        <label htmlFor="contact_website_hp">Leave this blank</label>
+                        <input
+                          id="contact_website_hp"
+                          type="text"
+                          name="website_hp"
+                          value={formData.website_hp}
+                          onChange={(e) => setFormData({ ...formData, website_hp: e.target.value })}
+                          tabIndex={-1}
+                          autoComplete="off"
+                        />
+                      </div>
+
                       {/* Name & Company */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                         <div>
