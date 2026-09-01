@@ -11,7 +11,7 @@ import {
   Building2,
   Calendar,
 } from 'lucide-react';
-import axios from 'axios';
+import { apiClient } from '../api/client';
 
 const STAGES = ['SUBMITTED', 'UNDER_REVIEW', 'ASSIGNED', 'IN_PROGRESS', 'FILED', 'COMPLETED'];
 
@@ -30,7 +30,7 @@ export const TrackStatus: React.FC = () => {
     setLoading(true);
 
     try {
-      const res = await axios.get(`/api/v1/applications/track/${encodeURIComponent(refNumber.trim())}`);
+      const res = await apiClient.get(`/applications/track/${encodeURIComponent(refNumber.trim())}`);
       if (res.data?.success && res.data?.data) {
         setTrackingData(res.data.data);
       } else {

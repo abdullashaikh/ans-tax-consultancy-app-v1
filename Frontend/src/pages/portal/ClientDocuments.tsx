@@ -108,6 +108,8 @@ export const ClientDocuments: React.FC = () => {
     }
   };
 
+  const ALLOWED_EXTENSIONS = ['.pdf', '.jpg', '.jpeg', '.png', '.webp', '.doc', '.docx', '.xls', '.xlsx', '.csv'];
+
   const handleFileSelect = (files: FileList | null) => {
     if (!files || files.length === 0) return;
     const file = files[0];
@@ -115,6 +117,13 @@ export const ClientDocuments: React.FC = () => {
     // Max file size 15MB
     if (file.size > 15 * 1024 * 1024) {
       showError('File size exceeds maximum allowed limit of 15MB.');
+      return;
+    }
+
+    const fileNameLower = file.name.toLowerCase();
+    const hasValidExt = ALLOWED_EXTENSIONS.some((ext) => fileNameLower.endsWith(ext));
+    if (!hasValidExt) {
+      showError('Invalid file format. Permitted formats are PDF, JPEG, PNG, WEBP, DOC, DOCX, XLS, XLSX, and CSV.');
       return;
     }
 

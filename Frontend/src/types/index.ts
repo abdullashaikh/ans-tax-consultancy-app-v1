@@ -34,6 +34,33 @@ export interface ServicePackage {
   features: string[];
 }
 
+export interface MasterServiceItem {
+  id: number;
+  slug: string;
+  country: 'india' | 'uae';
+  category: string;
+  seoUrl: string;
+  title: string;
+  seoTitle: string;
+  metaDescription: string;
+  h1: string;
+  openingAnswer: string;
+  eligibility: string[];
+  documentsRequired: string[];
+  deliverables: string[];
+  process: string[];
+  turnaround: string;
+  fixedPrice: string;
+  discountPrice: string;
+  priceUnit?: string;
+  isCustomPrice?: boolean;
+  tagline: string;
+  overview: string;
+  faqs: ServiceFaq[];
+  relatedSlugs: string[];
+  isTop12?: boolean;
+}
+
 export interface ServiceItem {
   slug: string;
   title: string;
@@ -48,6 +75,9 @@ export interface ServiceItem {
   requiredDocuments?: string[];
   deliverables: string[];
   faqs: ServiceFaq[];
+  country?: 'india' | 'uae';
+  category?: string;
+  seoUrl?: string;
 }
 
 export interface StatItem {
