@@ -276,12 +276,6 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ region: pr
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-900 border border-blue-200">
                     {isIndia ? '🇮🇳 India Practice' : '🇦🇪 UAE Practice'}
                   </span>
-
-                  {service.somNumber && (
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-purple-50 text-purple-800 border border-purple-200">
-                      Service #{service.somNumber}
-                    </span>
-                  )}
                 </div>
 
                 <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
@@ -316,17 +310,22 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ region: pr
                   <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
 
                   <div className="border-b border-slate-100 pb-4">
-                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                      Professional Fee
-                    </span>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                        Professional Advisory Fee
+                      </span>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
+                        {service.pricing.billingPeriod === 'month' ? 'Monthly Retainer' : service.pricing.billingPeriod === 'year' ? 'Annual Retainer' : 'One-Time Service'}
+                      </span>
+                    </div>
 
                     {isCustomQuote ? (
                       <div className="mt-2">
                         <div className="text-xl sm:text-2xl font-extrabold text-purple-900">
-                          Price to be discussed on call
+                          Price on Consultation
                         </div>
                         <p className="text-xs text-slate-500 mt-1">
-                          Custom quotation tailored to your business structure and regulatory bundle.
+                          Custom quotation tailored to your corporate structure and compliance scope.
                         </p>
                       </div>
                     ) : (
@@ -336,7 +335,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ region: pr
                             {currencySymbol} {Number(service.pricing.effectivePrice || service.pricing.basePrice).toLocaleString()}
                           </span>
                           <span className="text-xs text-slate-500 font-medium">
-                            /{service.pricing.billingPeriod || 'one-time'}
+                            {service.pricing.billingPeriod ? `/${service.pricing.billingPeriod}` : ' professional fee'}
                           </span>
                         </div>
 
@@ -346,10 +345,14 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ region: pr
                               {currencySymbol} {Number(service.pricing.basePrice).toLocaleString()}
                             </span>
                             <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 text-[11px]">
-                              20% Promotional Discount Active
+                              Special Package Active
                             </span>
                           </div>
                         )}
+
+                        <p className="text-[11px] text-slate-500 mt-2">
+                          *Govt fees, GST/VAT, DSC, and stamp duties billed separately at actuals.
+                        </p>
                       </div>
                     )}
                   </div>
@@ -364,17 +367,31 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ region: pr
                       iconPosition="left"
                       className="w-full justify-center shadow-md cursor-pointer"
                     >
-                      {isCustomQuote ? 'Discuss on Call' : service.cta?.text || 'Book Consultation'}
+                      {isCustomQuote ? 'Discuss Scope on Call' : service.cta?.text || 'Book Consultation'}
                     </Button>
 
-                    <div className="text-center">
+                    <a
+                      href={`https://wa.me/917041512939?text=${encodeURIComponent(
+                        `Hello ANS Tax Consultancy, I would like to inquire about ${service.name} (${currencySymbol} ${Number(
+                          service.pricing.effectivePrice || service.pricing.basePrice || 0
+                        ).toLocaleString()}). Please guide me.`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs shadow-sm hover:shadow transition-all"
+                    >
+                      <MessageSquare className="w-4 h-4 fill-current" />
+                      <span>Chat on WhatsApp</span>
+                    </a>
+
+                    <div className="text-center pt-1">
                       <a
                         href="tel:+917041512939"
                         onClick={() => analytics.callClick('+917041512939', service.slug)}
                         className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-amber-700 font-medium transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none rounded"
                       >
                         <Phone className="w-3.5 h-3.5 text-amber-600" />
-                        <span>Instant Support: +91-7041512939</span>
+                        <span>Instant Call: +91-7041512939</span>
                       </a>
                     </div>
                   </div>
@@ -427,7 +444,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ region: pr
                   <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
                     <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
                       <Building2 className="w-5 h-5 text-amber-600" />
-                      <span>Who is Eligible?</span>
+                      <span>Eligibility</span>
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                       {service.content.eligibility}
@@ -440,7 +457,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ region: pr
                   <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
                     <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
                       <FileCheck2 className="w-5 h-5 text-amber-600" />
-                      <span>Required Documents Checklist</span>
+                      <span>Documents</span>
                     </h2>
                     <p className="text-xs text-slate-500">
                       Submit clear digital copies or photos through our secure client portal:
@@ -477,7 +494,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ region: pr
                   <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
                     <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
                       <CheckCircle className="w-5 h-5 text-emerald-600" />
-                      <span>Official Deliverables & Outcomes</span>
+                      <span>Official Deliverables &amp; Outcomes</span>
                     </h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {service.content.deliverables.map((item: string, idx: number) => (
@@ -499,10 +516,10 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ region: pr
                     <div>
                       <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
                         <Clock className="w-5 h-5 text-amber-600" />
-                        <span>Filing & Execution Workflow</span>
+                        <span>Process</span>
                       </h2>
                       <p className="text-xs text-slate-500 mt-1">
-                        Our structured 3-stage delivery model ensures 100% compliance with zero turnaround delays:
+                        Our structured multi-stage delivery model ensures 100% compliance with zero turnaround delays:
                       </p>
                     </div>
 
@@ -525,19 +542,41 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ region: pr
                   </div>
                 )}
 
-                {/* Pricing Governance & Disclaimers */}
-                <div className="rounded-3xl bg-amber-50/40 border border-amber-200/70 p-6 sm:p-8 shadow-sm space-y-3">
-                  <h3 className="text-base font-bold text-amber-950 flex items-center gap-2">
-                    <Info className="w-4 h-4 text-amber-700" />
-                    <span>Pricing Governance & Statutory Fee Notice</span>
-                  </h3>
-                  <p className="text-xs text-amber-900/80 leading-relaxed">
-                    All prices displayed reflect professional advisory and documentation charges. In compliance with regulatory standards, statutory government fees, municipal stamp duties, biometric fees, or external portal charges (where applicable) are payable at actuals.
+                {/* Pricing Governance & Statutory Fee Transparency */}
+                <div className="rounded-3xl bg-amber-50/50 border border-amber-200/90 p-6 sm:p-8 shadow-sm space-y-4">
+                  <div className="flex items-center gap-2">
+                    <Info className="w-5 h-5 text-amber-700 shrink-0" />
+                    <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+                      Statutory Fees &amp; Pass-Through Charges
+                    </h2>
+                  </div>
+                  <p className="text-xs sm:text-sm text-amber-900/90 leading-relaxed font-normal">
+                    The quoted rate represents our firm&apos;s <strong>professional advisory, preparation, and filing fee</strong>. To maintain 100% transparent financial governance, statutory government outlays and third-party costs are billed separately at actuals:
                   </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <div className="p-3 rounded-2xl bg-white/80 border border-amber-200/80 text-xs space-y-1">
+                      <div className="font-bold text-slate-900">🏛️ Government & Statutory Fees</div>
+                      <p className="text-slate-600 text-[11px]">MCA SPICe+, GST portal, FoSCoS, and FTA EmaraTax portal challans at official rates.</p>
+                    </div>
+                    <div className="p-3 rounded-2xl bg-white/80 border border-amber-200/80 text-xs space-y-1">
+                      <div className="font-bold text-slate-900">📑 Stamp Duty & Notarization</div>
+                      <p className="text-slate-600 text-[11px]">State-specific stamp paper duty, MOA/AOA e-stamping, and notary verification fees.</p>
+                    </div>
+                    <div className="p-3 rounded-2xl bg-white/80 border border-amber-200/80 text-xs space-y-1">
+                      <div className="font-bold text-slate-900">🔑 Class 3 DSC & Encryption</div>
+                      <p className="text-slate-600 text-[11px]">Direct token costs for licensed certifying authorities (eMudhra, Capricorn, VSign).</p>
+                    </div>
+                    <div className="p-3 rounded-2xl bg-white/80 border border-amber-200/80 text-xs space-y-1">
+                      <div className="font-bold text-slate-900">⚖️ Hearings, Audits & Penalties</div>
+                      <p className="text-slate-600 text-[11px]">Statutory late filing penalties, CA audit attestations, and personal tribunal appearances.</p>
+                    </div>
+                  </div>
+
                   {service.pricing.exclusions && service.pricing.exclusions.length > 0 && (
                     <div className="pt-2">
                       <span className="text-[11px] font-bold text-amber-950 uppercase tracking-wider block mb-1">
-                        Specific Exclusions:
+                        Specific Scope Notes:
                       </span>
                       <ul className="list-disc list-inside text-xs text-amber-900/80 space-y-1">
                         {service.pricing.exclusions.map((ex, exIdx) => (

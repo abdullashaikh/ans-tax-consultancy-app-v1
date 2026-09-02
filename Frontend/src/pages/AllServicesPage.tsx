@@ -457,8 +457,8 @@ export const AllServicesPage: React.FC = () => {
               </button>
             </div>
 
-            {/* 3. Category Horizontal Scrollbar for Mobile + Full Bar for Desktop */}
-            <div className="flex items-center gap-2 overflow-x-auto py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {/* 3. Category Wrapped Pills Bar - Desktop & Tablet ONLY (hidden on mobile to save vertical space) */}
+            <div className="hidden sm:flex flex-wrap items-center gap-2 py-1">
               <button
                 type="button"
                 onClick={() => setSelectedCategorySlug('ALL')}

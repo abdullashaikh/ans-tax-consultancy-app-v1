@@ -19,16 +19,16 @@ import { DocumentPreviewModal } from '../../components/portal/DocumentPreviewMod
 import { analytics } from '../../utils/analytics';
 
 const DEFAULT_DOC_TYPES = [
-  { id: 1, name: 'PAN Card', code: 'PAN' },
-  { id: 2, name: 'Aadhaar Card', code: 'AADHAAR' },
-  { id: 3, name: 'Form 16 / Salary Certificate', code: 'FORM_16' },
-  { id: 4, name: 'Bank Statement (12 Months)', code: 'BANK_STATEMENT' },
-  { id: 5, name: 'GST Registration Certificate', code: 'GST_CERTIFICATE' },
-  { id: 6, name: 'ITR Acknowledgment / Computation', code: 'ITR_DOCUMENT' },
-  { id: 7, name: 'Company Incorporation / MOA / COI', code: 'COMPANY_DOCUMENT' },
-  { id: 8, name: 'Address Proof (Utility Bill / Rent)', code: 'ADDRESS_PROOF' },
-  { id: 9, name: 'Invoice / Financial Books', code: 'INVOICE' },
-  { id: 10, name: 'Other Tax Document', code: 'OTHER' },
+  { id: 1, name: 'PAN Card (Individual / Business)', code: 'PAN' },
+  { id: 2, name: 'Identity Proof (Aadhaar / Passport / Emirates ID)', code: 'IDENTITY_PROOF' },
+  { id: 3, name: 'Bank Statement (PDF / CSV / 12 Months)', code: 'BANK_STATEMENT' },
+  { id: 4, name: 'Tax & Departmental Notice (ITR / GST / ROC / FTA)', code: 'TAX_NOTICE' },
+  { id: 5, name: 'Business Document (Incorporation COI / MOA / Trade License)', code: 'BUSINESS_DOCUMENT' },
+  { id: 6, name: 'Form 16 / Salary & TDS Certificate', code: 'FORM_16' },
+  { id: 7, name: 'GST Registration Certificate (GSTIN)', code: 'GST_CERTIFICATE' },
+  { id: 8, name: 'Audited Financial Statements & Balance Sheet', code: 'FINANCIAL_STATEMENT' },
+  { id: 9, name: 'Address Proof (Utility Bill / Lease Deed / Ejari)', code: 'ADDRESS_PROOF' },
+  { id: 10, name: 'Other Regulatory & Compliance Document', code: 'OTHER' },
 ];
 
 export const ClientDocuments: React.FC = () => {
@@ -206,13 +206,40 @@ export const ClientDocuments: React.FC = () => {
         <div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">Tax Documents &amp; Files</h1>
           <p className="text-xs text-slate-500 mt-1">
-            Upload Form 16, Aadhaar, PAN card, and bank statements for active filings.
+            Securely upload PAN cards, identity proofs, bank statements, tax notices, and corporate charters.
           </p>
         </div>
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">
-          <Cloud className="w-4 h-4 text-amber-600" />
-          <span>Encrypted AWS S3 Bucket Storage</span>
+        <div className="flex items-center gap-2 flex-wrap">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold">
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <span>Encrypted Private S3 Storage</span>
+          </div>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">
+            <Cloud className="w-3.5 h-3.5 text-amber-600" />
+            <span>Anti-Malware Scanned</span>
+          </div>
         </div>
+      </div>
+
+      {/* Security Assurance Banner */}
+      <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-md">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center shrink-0">
+            <FileCheck2 className="w-5 h-5" />
+          </div>
+          <div className="space-y-0.5">
+            <h3 className="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+              <span>Zero Public URL Exposure &amp; Client Isolation</span>
+              <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[10px]">AES-256</span>
+            </h3>
+            <p className="text-[11px] text-slate-300">
+              All financial statements, PANs, and tax documents are stored in strict private buckets and accessed only via short-lived, authenticated tokens.
+            </p>
+          </div>
+        </div>
+        <span className="text-[11px] text-amber-400 font-bold whitespace-nowrap hidden md:inline">
+          Max 15MB • PDF, JPG, PNG, DOCX, XLSX
+        </span>
       </div>
 
       {/* Upload Box */}

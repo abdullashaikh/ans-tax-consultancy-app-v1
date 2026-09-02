@@ -18,6 +18,7 @@ import { useClientAuth } from '../../context/ClientAuthContext';
 import { useToast } from '../../context/ToastContext';
 import { authApi } from '../../api/auth.api';
 import { validateEmail, validatePassword, validatePhone } from '../../utils/validation';
+import { SEO } from '../../components/shared/SEO';
 
 export const ClientLogin: React.FC = () => {
   // Mode selection: 'OTP' | 'PASSWORD'
@@ -292,6 +293,12 @@ export const ClientLogin: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+      <SEO
+        title="Client Portal Sign In | ANS Tax Consultancy"
+        description="Secure client portal login for filing status, document uploads, and tax returns."
+        canonicalPath="/portal/login"
+        noindex={true}
+      />
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         <Link to="/" className="inline-flex items-center gap-2 mb-4 group">
           <div className="p-1.5 rounded-xl bg-white border border-amber-400/60 shadow-sm group-hover:scale-105 transition-transform">

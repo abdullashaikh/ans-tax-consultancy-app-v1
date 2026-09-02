@@ -14,6 +14,7 @@ const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About
 const AllServicesPage = lazy(() => import('./pages/AllServicesPage').then((m) => ({ default: m.AllServicesPage })));
 const RegionServicesPage = lazy(() => import('./pages/RegionServicesPage').then((m) => ({ default: m.RegionServicesPage })));
 const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage })));
+const PricingPage = lazy(() => import('./pages/PricingPage').then((m) => ({ default: m.PricingPage })));
 const TaxCalculator = lazy(() => import('./pages/TaxCalculator').then((m) => ({ default: m.TaxCalculator })));
 const TrackStatus = lazy(() => import('./pages/TrackStatus').then((m) => ({ default: m.TrackStatus })));
 const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })));
@@ -64,10 +65,18 @@ export const App: React.FC = () => {
                 <Route path="india/:slug" element={<ServiceDetailPage region="INDIA" />} />
                 <Route path="uae/:slug" element={<ServiceDetailPage region="UAE" />} />
 
+                {/* Permanent Redirects for Old/Legacy URLs */}
+                <Route path="gst-service" element={<Navigate to="/india/gst-registration" replace />} />
+                <Route path="gst-service/*" element={<Navigate to="/india/gst-registration" replace />} />
+                <Route path="gst-registration" element={<Navigate to="/india/gst-registration" replace />} />
+                <Route path="ServicePage" element={<Navigate to="/services" replace />} />
+                <Route path="servicepage" element={<Navigate to="/services" replace />} />
+
                 {/* Legacy Route Compatibility */}
                 <Route path="services/:slug" element={<ServiceDetailPage region="INDIA" />} />
 
                 <Route path="calculator" element={<TaxCalculator />} />
+                <Route path="pricing" element={<PricingPage />} />
                 <Route path="track" element={<TrackStatus />} />
                 <Route path="contact" element={<Contact />} />
                 <Route path="*" element={<NotFound />} />

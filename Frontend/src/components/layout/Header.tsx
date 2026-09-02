@@ -353,6 +353,20 @@ export const Header: React.FC = () => {
               </div>
 
               <Link
+                to="/pricing"
+                className={`text-sm font-bold transition-all duration-200 relative py-1 ${
+                  isActive('/pricing')
+                    ? 'text-amber-600 font-bold'
+                    : 'text-slate-700 hover:text-amber-600'
+                }`}
+              >
+                <span>Pricing</span>
+                {isActive('/pricing') && (
+                  <motion.div layoutId="navIndicator" className="absolute bottom-0 left-0 right-0 h-0.5 bg-amber-500 rounded-full" />
+                )}
+              </Link>
+
+              <Link
                 to="/calculator"
                 className={`text-sm font-bold transition-all duration-200 relative py-1 ${
                   isActive('/calculator')
@@ -362,7 +376,7 @@ export const Header: React.FC = () => {
               >
                 <span className="flex items-center gap-1">
                   <Calculator className="w-3.5 h-3.5 text-amber-600" />
-                  <span>Tax Calculator</span>
+                  <span>Calculator</span>
                 </span>
                 {isActive('/calculator') && (
                   <motion.div layoutId="navIndicator" className="absolute bottom-0 left-0 right-0 h-0.5 bg-amber-500 rounded-full" />
@@ -637,6 +651,22 @@ export const Header: React.FC = () => {
                     )}
                   </AnimatePresence>
                 </div>
+
+                <Link
+                  to="/pricing"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-all ${
+                    isActive('/pricing')
+                      ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                      : 'text-slate-800 hover:bg-slate-50'
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    <Receipt className="w-4 h-4 text-amber-600" />
+                    <span>Pricing & Retainer Packages</span>
+                  </span>
+                  <ArrowRight className="w-4 h-4 opacity-70 text-amber-600" />
+                </Link>
 
                 <Link
                   to="/calculator"

@@ -182,11 +182,33 @@ export const Contact: React.FC = () => {
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-slate-500">Direct Hotline / WhatsApp</p>
+                  <p className="text-xs font-semibold text-slate-500">Direct Phone Hotline</p>
                   <p className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-amber-700 transition-colors mt-0.5">
                     {firmData.phone}
                   </p>
-                  <p className="text-[11px] text-emerald-700 font-semibold mt-1">Available Mon–Sat: 9:30 AM – 6:30 PM</p>
+                  <p className="text-[11px] text-emerald-700 font-semibold mt-1">Available Mon–Sat: 9:30 AM – 6:30 PM IST</p>
+                </div>
+              </a>
+
+              {/* Direct WhatsApp Action Card */}
+              <a
+                href="https://wa.me/917041512939?text=Hello%20ANS%20Tax%20Consultancy,%20I%20would%20like%20to%20book%20a%20consultation%20for%20my%20business."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 hover:border-emerald-400 hover:shadow-md transition-all group block shadow-sm"
+              >
+                <div className="p-2.5 sm:p-3 rounded-xl bg-emerald-500 text-white group-hover:scale-105 transition-transform shrink-0 shadow-sm">
+                  <MessageSquare className="w-5 h-5 fill-current" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <p className="text-xs font-bold text-emerald-900">Direct WhatsApp Advisory</p>
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  </div>
+                  <p className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-800 transition-colors mt-0.5">
+                    +91-7041512939
+                  </p>
+                  <p className="text-[11px] text-emerald-700 font-medium mt-1">Instant Response & Document Sharing via WhatsApp</p>
                 </div>
               </a>
 

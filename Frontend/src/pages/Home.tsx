@@ -1,31 +1,50 @@
 import React from 'react';
 import { SEO } from '../components/shared/SEO';
 import { Hero } from '../components/home/Hero';
-import { AboutStrip } from '../components/home/AboutStrip';
 import { ServicesGrid } from '../components/home/ServicesGrid';
-import { StatsBar } from '../components/home/StatsBar';
 import { ProcessTimeline } from '../components/home/ProcessTimeline';
-import { Testimonials } from '../components/home/Testimonials';
+import { HomePricing } from '../components/home/HomePricing';
 import { TrustSection } from '../components/home/TrustSection';
-import { CtaBanner } from '../components/home/CtaBanner';
+import { StatsBar } from '../components/home/StatsBar';
+import { Testimonials } from '../components/home/Testimonials';
+import { HomeFaq } from '../components/home/HomeFaq';
+import { HomeContact } from '../components/home/HomeContact';
 
 export const Home: React.FC = () => {
   return (
     <>
       <SEO
         title="ANS Tax Consultancy | Tax & Accounting Services in India & Dubai"
-        description="ANS Tax Consultancy provides professional tax, GST, accounting and business consultancy services across India and Dubai."
-        keywords="ANS Tax Consultancy, Tax Consultancy, Income Tax, GST, Accounting, Tax Filing, Business Consultancy, Dubai Tax Consultancy, India Tax Consultancy, Auditing, Virtual CFO"
+        description="ANS Tax Consultancy provides professional GST, Income Tax (ITR), Company Incorporation, and UAE Corporate Tax compliance services with 100% transparent fee governance."
+        keywords="ANS Tax Consultancy, Tax Consultancy, Income Tax, GST Registration, GST Filing, Private Limited Incorporation, Dubai Corporate Tax, UAE VAT 201, Virtual CFO"
         canonicalPath=""
       />
+      {/* 1. Main Offer */}
       <Hero />
-      <AboutStrip />
+
+      {/* 2. Popular Services (Top 12 Highest-Priority Services) */}
       <ServicesGrid />
-      <StatsBar />
+
+      {/* 3. How the Process Works (4-Phase Methodology) */}
       <ProcessTimeline />
-      <Testimonials />
+
+      {/* 4. Starting Prices & Retainer Packages */}
+      <HomePricing />
+
+      {/* 5. Why Clients Can Trust the Business */}
       <TrustSection />
-      <CtaBanner />
+      <StatsBar />
+
+      {/* 6. Client Reviews */}
+      <Testimonials />
+
+      {/* 7. Common Questions (FAQs) */}
+      <HomeFaq />
+
+      {/* 8. Contact Options (Fullwidth Form, Call, WhatsApp, Locations) */}
+      <HomeContact />
     </>
   );
 };
+
+export default Home;
