@@ -39,6 +39,7 @@ import { ConsultationModal } from '../components/shared/ConsultationModal';
 import { catalogueApi } from '../api/catalogue.api';
 import { PublicServiceCategory, PublicServiceListItem } from '../types';
 import { FALLBACK_105_CATEGORIES, FALLBACK_105_SERVICES } from '../data/som105CatalogueFallback';
+import { useRegion } from '../context/RegionContext';
 
 // Category Icon Resolver
 const getCategoryIcon = (slug: string, className = 'w-3.5 h-3.5') => {
@@ -90,9 +91,12 @@ const getCategoryIcon = (slug: string, className = 'w-3.5 h-3.5') => {
 };
 
 export const AllServicesPage: React.FC = () => {
+  const { region: preferredRegion, selectRegion: setContextRegion } = useRegion();
   const [searchParams, setSearchParams] = useSearchParams();
-  const rawRegion = (searchParams.get('region') || 'ALL').toUpperCase();
-  const initialRegion = rawRegion === 'INDIA' || rawRegion === 'UAE' ? rawRegion : 'ALL';
+  const rawRegion = (searchParams.get('region') || '').toUpperCase();
+  const initialRegion = rawRegion === 'INDIA' || rawRegion === 'UAE' 
+    ? rawRegion 
+    : (preferredRegion === 'INDIA' || preferredRegion === 'UAE' ? preferredRegion : 'ALL');
   const initialCategory = searchParams.get('category') || 'ALL';
   const initialSearch = searchParams.get('q') || '';
 
@@ -107,6 +111,14 @@ export const AllServicesPage: React.FC = () => {
   const [selectedCategorySlug, setSelectedCategorySlug] = useState<string>(initialCategory);
   const [searchTerm, setSearchTerm] = useState<string>(initialSearch);
   const [debouncedSearch, setDebouncedSearch] = useState<string>(initialSearch);
+
+  // Synchronize when global region context changes and no explicit URL override
+  useEffect(() => {
+    const urlRegion = searchParams.get('region');
+    if (!urlRegion && preferredRegion && (preferredRegion === 'INDIA' || preferredRegion === 'UAE')) {
+      setSelectedRegion(preferredRegion);
+    }
+  }, [preferredRegion, searchParams]);
 
   // UI state for dropdown, mobile bottom sheet & expander
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
@@ -216,7 +228,7 @@ export const AllServicesPage: React.FC = () => {
     const targetReg = selectedRegion.toUpperCase();
     return categories.filter((c) => {
       const cReg = (c.region || '').toUpperCase();
-      const regionMatch = targetReg === 'ALL' || !cReg || cReg === targetReg || cReg === 'GLOBAL';
+      const regionMatch = targetReg === 'ALL' || cReg === targetReg;
       if (!regionMatch) return false;
       const count = categoryCounts[c.slug] || 0;
       return count > 0;
@@ -371,6 +383,7 @@ export const AllServicesPage: React.FC = () => {
                 onClick={() => {
                   setSelectedRegion('INDIA');
                   setSelectedCategorySlug('ALL');
+                  setContextRegion('INDIA');
                 }}
                 className={`py-1.5 px-2 sm:px-4 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold transition-all text-center flex items-center justify-center gap-1 sm:gap-2 cursor-pointer ${
                   isIndiaSelected
@@ -386,6 +399,7 @@ export const AllServicesPage: React.FC = () => {
                 onClick={() => {
                   setSelectedRegion('UAE');
                   setSelectedCategorySlug('ALL');
+                  setContextRegion('UAE');
                 }}
                 className={`py-1.5 px-2 sm:px-4 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold transition-all text-center flex items-center justify-center gap-1 sm:gap-2 cursor-pointer ${
                   isUaeSelected
@@ -401,19 +415,19 @@ export const AllServicesPage: React.FC = () => {
             <div className="flex items-center gap-2">
               {/* Search Box */}
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400" />
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-amber-600 pointer-events-none" />
                 <input
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Search 105 services (GST, ITR, VAT, ROC)..."
-                  className="w-full pl-8 sm:pl-9 pr-8 py-1.5 sm:py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all text-slate-900 placeholder:text-slate-400 font-medium"
+                  placeholder="Search 105 services (e.g. GST, ITR, VAT, ROC, Company Setup)..."
+                  className="w-full pl-10 pr-10 py-2 sm:py-2.5 rounded-2xl text-xs sm:text-sm bg-slate-50/90 border border-slate-200/90 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 outline-none transition-all text-slate-900 placeholder:text-slate-400 font-medium shadow-2xs"
                 />
                 {searchTerm && (
                   <button
                     type="button"
                     onClick={() => setSearchTerm('')}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-0.5 rounded-full hover:bg-slate-100 cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 rounded-full hover:bg-slate-200/60 transition-colors cursor-pointer"
                     aria-label="Clear search"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -425,9 +439,9 @@ export const AllServicesPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsMobileFilterOpen(true)}
-                className={`sm:hidden px-3 py-1.5 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 shrink-0 cursor-pointer ${
+                className={`sm:hidden px-3.5 py-2 rounded-2xl text-xs font-bold transition-all border flex items-center gap-1.5 shrink-0 cursor-pointer shadow-2xs ${
                   selectedCategorySlug !== 'ALL'
-                    ? 'bg-[#0b1429] text-white border-[#0b1429] shadow-sm'
+                    ? 'bg-slate-900 text-white border-slate-900 shadow-sm ring-2 ring-amber-400/40'
                     : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                 }`}
               >
@@ -444,18 +458,27 @@ export const AllServicesPage: React.FC = () => {
             </div>
 
             {/* 3. Category Horizontal Scrollbar for Mobile + Full Bar for Desktop */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex items-center gap-2 overflow-x-auto py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <button
                 type="button"
                 onClick={() => setSelectedCategorySlug('ALL')}
-                className={`px-3 py-1 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer border flex items-center gap-1.5 ${
+                className={`px-3.5 py-1.5 sm:py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer border flex items-center gap-2 group ${
                   selectedCategorySlug === 'ALL'
-                    ? 'bg-[#0b1429] text-white border-[#0b1429] shadow-sm ring-1 ring-amber-400/40'
-                    : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                    ? 'bg-slate-900 text-white border-slate-900 shadow-md shadow-slate-900/15 ring-2 ring-amber-400/40'
+                    : 'bg-white text-slate-700 border-slate-200/90 hover:border-amber-400 hover:text-amber-900 hover:bg-amber-50/40 shadow-2xs'
                 }`}
               >
-                <Layers className="w-3 h-3 text-amber-500" />
+                <Layers className={`w-3.5 h-3.5 transition-colors ${selectedCategorySlug === 'ALL' ? 'text-amber-400' : 'text-slate-400 group-hover:text-amber-600'}`} />
                 <span>All Categories</span>
+                <span
+                  className={`text-[10px] px-2 py-0.5 rounded-full font-black transition-colors ${
+                    selectedCategorySlug === 'ALL'
+                      ? 'bg-amber-400 text-slate-950 shadow-xs'
+                      : 'bg-slate-100 text-slate-600 group-hover:bg-amber-100 group-hover:text-amber-900'
+                  }`}
+                >
+                  {filteredServices.length}
+                </span>
               </button>
 
               {filteredCategories.map((cat) => {
@@ -466,22 +489,22 @@ export const AllServicesPage: React.FC = () => {
                     key={cat.id}
                     type="button"
                     onClick={() => setSelectedCategorySlug(cat.slug)}
-                    className={`px-3 py-1 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer border flex items-center gap-1.5 ${
+                    className={`px-3.5 py-1.5 sm:py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer border flex items-center gap-2 group ${
                       isActive
-                        ? 'bg-[#0b1429] text-white border-[#0b1429] shadow-sm ring-1 ring-amber-400/40'
-                        : 'bg-white text-slate-700 border-slate-200 hover:border-amber-400 hover:text-amber-800 hover:bg-amber-50/30'
+                        ? 'bg-slate-900 text-white border-slate-900 shadow-md shadow-slate-900/15 ring-2 ring-amber-400/40'
+                        : 'bg-white text-slate-700 border-slate-200/90 hover:border-amber-400 hover:text-amber-900 hover:bg-amber-50/40 shadow-2xs'
                     }`}
                   >
-                    <span className={isActive ? 'text-amber-400' : 'text-slate-500'}>
-                      {getCategoryIcon(cat.slug, 'w-3 h-3')}
+                    <span className={`transition-colors ${isActive ? 'text-amber-400' : 'text-slate-400 group-hover:text-amber-600'}`}>
+                      {getCategoryIcon(cat.slug, 'w-3.5 h-3.5')}
                     </span>
                     <span>{cat.name}</span>
                     {dynamicCount !== undefined && dynamicCount > 0 && (
                       <span
-                        className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
+                        className={`text-[10px] px-2 py-0.5 rounded-full font-black transition-colors ${
                           isActive
-                            ? 'bg-amber-500 text-slate-950'
-                            : 'bg-slate-100 text-slate-600'
+                            ? 'bg-amber-400 text-slate-950 shadow-xs'
+                            : 'bg-slate-100 text-slate-600 group-hover:bg-amber-100 group-hover:text-amber-900'
                         }`}
                       >
                         {dynamicCount}

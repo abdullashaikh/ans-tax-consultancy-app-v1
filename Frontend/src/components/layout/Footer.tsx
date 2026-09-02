@@ -57,19 +57,19 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#091124] text-slate-300 border-t border-white/10 relative overflow-hidden">
+    <footer className="bg-slate-50 text-slate-600 border-t border-slate-200/90 relative overflow-hidden">
       {/* Ambient background decoration */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-10 w-96 h-96 bg-blue-700/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-amber-400/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-10 w-96 h-96 bg-blue-400/5 rounded-full blur-3xl pointer-events-none" />
 
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-slate-200/90">
           
           {/* Column 1: Brand & Bio (4 cols) */}
           <div className="lg:col-span-4 space-y-5">
             <Link to="/" className="flex items-center gap-3 group inline-flex">
-              <div className="p-1.5 rounded-xl bg-white border border-amber-400/50 shadow-sm">
+              <div className="p-1.5 rounded-xl bg-white border border-amber-300 shadow-xs">
                 <img
                   src="/logo.png"
                   alt="ANS Tax Consultancy Logo"
@@ -79,14 +79,14 @@ export const Footer: React.FC = () => {
                 />
               </div>
               <div>
-                <span className="text-xl font-extrabold text-white tracking-tight">ANS</span>
-                <span className="block text-[11px] uppercase tracking-wider text-amber-300 font-bold">
+                <span className="text-xl font-extrabold text-slate-900 tracking-tight">ANS</span>
+                <span className="block text-[11px] uppercase tracking-wider text-amber-700 font-bold">
                   Tax Consultancy
                 </span>
               </div>
             </Link>
 
-            <p className="text-sm text-slate-200 leading-relaxed font-normal">
+            <p className="text-sm text-slate-600 leading-relaxed font-normal">
               {firmData.tagline}. We deliver strategic financial insight, rigorous audit assurance, and proactive tax compliance to help ambitious enterprises thrive.
             </p>
 
@@ -96,7 +96,7 @@ export const Footer: React.FC = () => {
                 href={firmData.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-[#121f3d] border border-white/15 flex items-center justify-center text-slate-200 hover:text-amber-400 hover:border-amber-400/50 hover:bg-[#1a2c55] transition-all"
+                className="w-9 h-9 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center text-slate-600 hover:text-amber-700 hover:border-amber-400 hover:bg-amber-50 shadow-xs transition-all"
                 aria-label="LinkedIn"
               >
                 <LinkedinIcon />
@@ -105,7 +105,7 @@ export const Footer: React.FC = () => {
                 href={firmData.social.twitter}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-[#121f3d] border border-white/15 flex items-center justify-center text-slate-200 hover:text-amber-400 hover:border-amber-400/50 hover:bg-[#1a2c55] transition-all"
+                className="w-9 h-9 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center text-slate-600 hover:text-amber-700 hover:border-amber-400 hover:bg-amber-50 shadow-xs transition-all"
                 aria-label="Twitter / X"
               >
                 <TwitterIcon />
@@ -114,7 +114,7 @@ export const Footer: React.FC = () => {
                 href={firmData.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-[#121f3d] border border-white/15 flex items-center justify-center text-slate-200 hover:text-amber-400 hover:border-amber-400/50 hover:bg-[#1a2c55] transition-all"
+                className="w-9 h-9 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center text-slate-600 hover:text-amber-700 hover:border-amber-400 hover:bg-amber-50 shadow-xs transition-all"
                 aria-label="Facebook"
               >
                 <FacebookIcon />
@@ -123,7 +123,7 @@ export const Footer: React.FC = () => {
                 href={firmData.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-[#121f3d] border border-white/15 flex items-center justify-center text-slate-200 hover:text-amber-400 hover:border-amber-400/50 hover:bg-[#1a2c55] transition-all"
+                className="w-9 h-9 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center text-slate-600 hover:text-amber-700 hover:border-amber-400 hover:bg-amber-50 shadow-xs transition-all"
                 aria-label="Instagram"
               >
                 <InstagramIcon />
@@ -135,9 +135,9 @@ export const Footer: React.FC = () => {
               {firmData.certifications.map((cert, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] bg-[#121f3d] text-slate-200 border border-white/15 font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] bg-white text-slate-700 border border-slate-200/90 font-bold shadow-xs"
                 >
-                  <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
                   {cert}
                 </span>
               ))}
@@ -146,32 +146,32 @@ export const Footer: React.FC = () => {
 
           {/* Column 2: Quick Links (2 cols) */}
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
               Navigation
             </h3>
             <ul className="space-y-2.5 text-sm font-medium">
               <li>
-                <Link to="/" className="text-slate-200 hover:text-amber-400 transition-colors">
+                <Link to="/" className="text-slate-600 hover:text-amber-700 transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="text-slate-200 hover:text-amber-400 transition-colors">
+                <Link to="/about" className="text-slate-600 hover:text-amber-700 transition-colors">
                   About the Firm
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="text-slate-200 hover:text-amber-400 transition-colors">
+                <Link to="/contact" className="text-slate-600 hover:text-amber-700 transition-colors">
                   Contact & Location
                 </Link>
               </li>
               <li>
-                <a href="/#process" className="text-slate-200 hover:text-amber-400 transition-colors">
+                <a href="/#process" className="text-slate-600 hover:text-amber-700 transition-colors">
                   How We Work
                 </a>
               </li>
               <li>
-                <a href="/#testimonials" className="text-slate-200 hover:text-amber-400 transition-colors">
+                <a href="/#testimonials" className="text-slate-600 hover:text-amber-700 transition-colors">
                   Client Reviews
                 </a>
               </li>
@@ -180,61 +180,61 @@ export const Footer: React.FC = () => {
 
           {/* Column 3: Services (3 cols) */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white">
-              Practice Areas & Catalogue
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+              Practice Areas
             </h3>
             <ul className="space-y-2.5 text-sm font-medium">
               <li>
                 <Link
                   to="/services"
-                  className="text-amber-400 hover:text-amber-300 font-bold transition-colors flex items-center gap-1.5 group"
+                  className="text-amber-700 hover:text-amber-850 font-bold transition-colors flex items-center gap-1.5 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                   <span>All 105+ Services Catalogue</span>
                 </Link>
               </li>
               <li>
                 <Link
                   to="/india"
-                  className="text-slate-200 hover:text-amber-400 transition-colors flex items-center gap-1.5 group"
+                  className="text-slate-600 hover:text-amber-700 transition-colors flex items-center gap-1.5 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400/60 group-hover:bg-amber-400 transition-colors"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400 group-hover:bg-amber-600 transition-colors"></span>
                   <span>🇮🇳 India Practice (GST, ITR, MCA)</span>
                 </Link>
               </li>
               <li>
                 <Link
                   to="/uae"
-                  className="text-slate-200 hover:text-amber-400 transition-colors flex items-center gap-1.5 group"
+                  className="text-slate-600 hover:text-amber-700 transition-colors flex items-center gap-1.5 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400/60 group-hover:bg-amber-400 transition-colors"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400 group-hover:bg-amber-600 transition-colors"></span>
                   <span>🇦🇪 UAE Practice (Corporate Tax, VAT)</span>
                 </Link>
               </li>
               <li>
                 <Link
                   to="/india/gst-registration"
-                  className="text-slate-200 hover:text-amber-400 transition-colors flex items-center gap-1.5 group"
+                  className="text-slate-600 hover:text-amber-700 transition-colors flex items-center gap-1.5 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400/60 group-hover:bg-amber-400 transition-colors"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400 group-hover:bg-amber-600 transition-colors"></span>
                   <span>GST Registration</span>
                 </Link>
               </li>
               <li>
                 <Link
                   to="/india/private-limited-company-registration"
-                  className="text-slate-200 hover:text-amber-400 transition-colors flex items-center gap-1.5 group"
+                  className="text-slate-600 hover:text-amber-700 transition-colors flex items-center gap-1.5 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400/60 group-hover:bg-amber-400 transition-colors"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400 group-hover:bg-amber-600 transition-colors"></span>
                   <span>Company Registration</span>
                 </Link>
               </li>
               <li>
                 <Link
                   to="/uae/corporate-tax-registration"
-                  className="text-slate-200 hover:text-amber-400 transition-colors flex items-center gap-1.5 group"
+                  className="text-slate-600 hover:text-amber-700 transition-colors flex items-center gap-1.5 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400/60 group-hover:bg-amber-400 transition-colors"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400 group-hover:bg-amber-600 transition-colors"></span>
                   <span>UAE Corporate Tax Registration</span>
                 </Link>
               </li>
@@ -243,43 +243,43 @@ export const Footer: React.FC = () => {
 
           {/* Column 4: Contact & Newsletter (3 cols) */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
               Get in Touch
             </h3>
             <div className="space-y-3 text-sm">
               <a
                 href={`tel:${firmData.phone}`}
                 onClick={() => analytics.callClick(firmData.phone, 'footer')}
-                className="flex items-start gap-2.5 hover:text-amber-400 transition-colors group text-slate-200 font-semibold focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none rounded"
+                className="flex items-start gap-2.5 hover:text-amber-700 transition-colors group text-slate-800 font-bold focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none rounded"
               >
-                <Phone className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <Phone className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
                 <span>{firmData.phone}</span>
               </a>
               <a
                 href={`mailto:${firmData.email}`}
-                className="flex items-start gap-2.5 hover:text-amber-400 transition-colors group text-slate-200"
+                className="flex items-start gap-2.5 hover:text-amber-700 transition-colors group text-slate-600"
               >
-                <Mail className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <Mail className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
                 <span className="break-all">{firmData.email}</span>
               </a>
-              <div className="flex items-start gap-2.5 text-slate-300">
-                <MapPin className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+              <div className="flex items-start gap-2.5 text-slate-600">
+                <MapPin className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
                 <span className="text-xs leading-relaxed">{firmData.address}</span>
               </div>
-              <div className="flex items-start gap-2.5 text-slate-300">
-                <Clock className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+              <div className="flex items-start gap-2.5 text-slate-600">
+                <Clock className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
                 <span className="text-xs">{firmData.workingHours}</span>
               </div>
             </div>
 
             {/* Newsletter Subscription */}
             <div className="pt-2">
-              <p className="text-xs text-slate-200 font-semibold mb-2">
+              <p className="text-xs text-slate-900 font-bold mb-2">
                 Subscribe to Tax & Regulatory Updates
               </p>
               {subscribed ? (
-                <div className="flex items-center gap-2 p-2.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">
-                  <CheckCircle2 className="w-4 h-4" />
+                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                   <span>Subscribed successfully!</span>
                 </div>
               ) : (
@@ -290,11 +290,11 @@ export const Footer: React.FC = () => {
                     placeholder="Work email..."
                     value={newsletterEmail}
                     onChange={(e) => setNewsletterEmail(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#142347] border border-white/20 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20"
                   />
                   <button
                     type="submit"
-                    className="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center transition-colors cursor-pointer"
+                    className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center transition-colors cursor-pointer shadow-xs"
                     aria-label="Subscribe"
                   >
                     <Send className="w-3.5 h-3.5" />
@@ -307,7 +307,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar: Copyright & Back to Top */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-medium">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-medium">
           <p>
             © {new Date().getFullYear()} {firmData.name}. All rights reserved. Professional Services & Tax Advisory.
           </p>
@@ -316,7 +316,7 @@ export const Footer: React.FC = () => {
             <span>Confidentiality Guaranteed</span>
             <button
               onClick={scrollToTop}
-              className="flex items-center gap-1.5 text-slate-300 hover:text-amber-400 transition-colors focus:outline-none font-semibold cursor-pointer"
+              className="flex items-center gap-1.5 text-slate-600 hover:text-amber-800 transition-colors focus:outline-none font-bold cursor-pointer"
             >
               <span>Back to top</span>
               <ArrowUp className="w-3.5 h-3.5" />

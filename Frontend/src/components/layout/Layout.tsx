@@ -4,6 +4,7 @@ import { Header } from './Header';
 import { Footer } from './Footer';
 import { ScrollToTop } from './ScrollToTop';
 import { ConsultationModal } from '../shared/ConsultationModal';
+import { RegionSelectorModal } from '../shared/RegionSelectorModal';
 import { PhoneCall, Calendar } from 'lucide-react';
 
 export const Layout: React.FC = () => {
@@ -41,6 +42,9 @@ export const Layout: React.FC = () => {
         isOpen={isConsultOpen}
         onClose={() => setIsConsultOpen(false)}
       />
+
+      {/* First-Visit Region Selector Modal */}
+      <RegionSelectorModal />
     </div>
   );
 };

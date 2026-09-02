@@ -4,8 +4,12 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Award, Shield, Target } from 'lucide-react';
 import { Button } from '../shared/Button';
 import firmData from '../../data/firm.json';
+import { useRegion } from '../../context/RegionContext';
 
 export const AboutStrip: React.FC = () => {
+  const { region } = useRegion();
+  const isUae = region === 'UAE';
+
   return (
     <section className="py-16 sm:py-20 bg-slate-50 border-y border-slate-200 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -25,11 +29,16 @@ export const AboutStrip: React.FC = () => {
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              A Decade of Proven Leadership in <span className="gold-gradient-text">Financial Advisory & Taxation</span>
+              A Decade of Proven Leadership in{' '}
+              <span className="gold-gradient-text">
+                {isUae ? 'UAE Tax & Corporate Advisory' : 'Financial Advisory & Taxation'}
+              </span>
             </h2>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-              Founded in {firmData.founded}, {firmData.name} is a premier multi-disciplinary advisory firm serving fast-growing businesses, mid-market enterprises, and high-net-worth individuals. We combine deep chartered expertise with modern digital processes to deliver impeccable compliance and strategic growth value.
+              {isUae
+                ? `Founded in ${firmData.founded}, ${firmData.name} delivers Federal Tax Authority (FTA) aligned corporate tax (9%), VAT compliance (5%), ADGM / DIFC bookkeeping, and mainland/freezone company formation across Dubai and the UAE.`
+                : `Founded in ${firmData.founded}, ${firmData.name} is a premier multi-disciplinary advisory firm serving fast-growing businesses, mid-market enterprises, and high-net-worth individuals across India with deep chartered expertise.`}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">

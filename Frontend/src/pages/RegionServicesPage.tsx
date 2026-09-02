@@ -92,8 +92,26 @@ const getCategoryIcon = (slug: string, className = 'w-3.5 h-3.5') => {
   }
 };
 
+// Helper to reliably extract region ('INDIA' or 'UAE')
+const getNormalizedRegion = (item: any): 'INDIA' | 'UAE' => {
+  if (item.region) {
+    const r = String(item.region).toUpperCase().trim();
+    if (r === 'UAE') return 'UAE';
+    if (r === 'INDIA') return 'INDIA';
+  }
+  if (item.som_number) {
+    const som = Number(item.som_number);
+    return som >= 87 && som <= 101 ? 'UAE' : 'INDIA';
+  }
+  if (item.currency && String(item.currency).toUpperCase() === 'AED') {
+    return 'UAE';
+  }
+  return 'INDIA';
+};
+
 export const RegionServicesPage: React.FC<RegionServicesPageProps> = ({ region }) => {
-  const isIndia = region === 'INDIA';
+  const targetReg = (region || 'INDIA').toUpperCase() as 'INDIA' | 'UAE';
+  const isIndia = targetReg === 'INDIA';
   const regionName = isIndia ? 'India' : 'UAE';
   const currencySymbol = isIndia ? '₹' : 'AED';
 
@@ -101,14 +119,14 @@ export const RegionServicesPage: React.FC<RegionServicesPageProps> = ({ region }
   const initialCategory = searchParams.get('category') || 'ALL';
   const initialSearch = searchParams.get('q') || '';
 
-  // Initial regional fallback dataset
+  // Initial regional fallback dataset (strictly isolated to targetReg)
   const initialServices = useMemo(
-    () => FALLBACK_105_SERVICES.filter((s) => s.region === region),
-    [region]
+    () => FALLBACK_105_SERVICES.filter((s) => getNormalizedRegion(s) === targetReg),
+    [targetReg]
   );
   const initialCategories = useMemo(
-    () => FALLBACK_105_CATEGORIES.filter((c) => c.region === region),
-    [region]
+    () => FALLBACK_105_CATEGORIES.filter((c) => (c.region || '').toUpperCase() === targetReg),
+    [targetReg]
   );
 
   // Master loaded data
@@ -116,6 +134,15 @@ export const RegionServicesPage: React.FC<RegionServicesPageProps> = ({ region }
   const [categories, setCategories] = useState<PublicServiceCategory[]>(initialCategories);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Synchronize state immediately whenever target region changes
+  useEffect(() => {
+    const regionalSvcs = FALLBACK_105_SERVICES.filter((s) => getNormalizedRegion(s) === targetReg);
+    const regionalCats = FALLBACK_105_CATEGORIES.filter((c) => (c.region || '').toUpperCase() === targetReg);
+    setMasterServices(regionalSvcs);
+    setCategories(regionalCats);
+    setSelectedCategorySlug('ALL');
+  }, [targetReg]);
 
   // Filters state
   const [selectedCategorySlug, setSelectedCategorySlug] = useState<string>(initialCategory);
@@ -148,55 +175,64 @@ export const RegionServicesPage: React.FC<RegionServicesPageProps> = ({ region }
     let isMounted = true;
 
     Promise.all([
-      catalogueApi.getCategories({ activeOnly: true, region }),
-      catalogueApi.getServices({ region, limit: 120 }),
+      catalogueApi.getCategories({ activeOnly: true, region: targetReg }),
+      catalogueApi.getServices({ region: targetReg, limit: 120 }),
     ])
       .then(([cats, res]) => {
         if (!isMounted) return;
         if (cats && cats.length > 0) {
-          setCategories(cats);
+          const regionalCats = cats.filter((c) => {
+            const cReg = (c.region || '').toUpperCase();
+            return cReg === targetReg;
+          });
+          if (regionalCats.length > 0) {
+            setCategories(regionalCats);
+          }
         }
         if (res.services && res.services.length > 0) {
-          setMasterServices(res.services);
+          const regionalSvcs = res.services.filter((s) => getNormalizedRegion(s) === targetReg);
+          if (regionalSvcs.length > 0) {
+            setMasterServices(regionalSvcs);
+          }
         }
         setError(null);
       })
       .catch((err) => {
         if (!isMounted) return;
-        console.warn(`Failed to load ${region} services from API, using fallback:`, err);
+        console.warn(`Failed to load ${targetReg} services from API, using fallback:`, err);
       });
 
     return () => {
       isMounted = false;
     };
-  }, [region]);
+  }, [targetReg]);
 
-  // Compute live category counts from masterServices
+  // Compute live category counts from masterServices strictly for targetReg
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {};
     masterServices.forEach((s) => {
-      const catSlug =
-        s.category_slug ||
-        (s as any).categorySlug ||
-        categories.find((c) => c.id === s.category_id)?.slug;
-      if (catSlug) {
-        counts[catSlug] = (counts[catSlug] || 0) + 1;
+      if (getNormalizedRegion(s) === targetReg) {
+        const catSlug =
+          s.category_slug ||
+          (s as any).categorySlug ||
+          categories.find((c) => c.id === s.category_id)?.slug;
+        if (catSlug) {
+          counts[catSlug] = (counts[catSlug] || 0) + 1;
+        }
       }
     });
     return counts;
-  }, [masterServices, categories]);
+  }, [masterServices, categories, targetReg]);
 
-  // Only show categories that have available active services (> 0) in this region
+  // Only show categories that belong to this region and have > 0 services
   const filteredCategories = useMemo(() => {
-    const targetReg = region.toUpperCase();
     return categories.filter((c) => {
       const cReg = (c.region || '').toUpperCase();
-      const regionMatch = !cReg || cReg === targetReg || cReg === 'GLOBAL';
-      if (!regionMatch) return false;
+      if (cReg !== targetReg) return false;
       const count = categoryCounts[c.slug] || 0;
       return count > 0;
     });
-  }, [categories, region, categoryCounts]);
+  }, [categories, targetReg, categoryCounts]);
 
   // Auto-reset category if selected category is not in the filtered categories
   useEffect(() => {
@@ -208,9 +244,14 @@ export const RegionServicesPage: React.FC<RegionServicesPageProps> = ({ region }
     }
   }, [filteredCategories, selectedCategorySlug]);
 
-  // Instant reactive client-side filtering
+  // Instant reactive client-side filtering with strict region guard
   const filteredServices = useMemo(() => {
     return masterServices.filter((svc) => {
+      // 0. Strict Region Guard
+      if (getNormalizedRegion(svc) !== targetReg) {
+        return false;
+      }
+
       // 1. Category Filter
       if (selectedCategorySlug !== 'ALL') {
         const catSlug =
@@ -236,7 +277,7 @@ export const RegionServicesPage: React.FC<RegionServicesPageProps> = ({ region }
 
       return true;
     });
-  }, [masterServices, selectedCategorySlug, debouncedSearch, categories]);
+  }, [masterServices, selectedCategorySlug, debouncedSearch, categories, targetReg]);
 
   const handleOpenConsult = (serviceName?: string) => {
     setSelectedServiceForConsult(serviceName || `${regionName} Practice Advisory`);
@@ -357,19 +398,19 @@ export const RegionServicesPage: React.FC<RegionServicesPageProps> = ({ region }
 
             {/* Search input */}
             <div className="relative w-full">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-amber-600 pointer-events-none" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder={`Search ${regionName} services...`}
-                className="w-full pl-8 sm:pl-9 pr-8 py-1.5 sm:py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all text-slate-900 placeholder:text-slate-400 font-medium"
+                placeholder={`Search ${regionName} services (e.g. ${isIndia ? 'GST, ITR, Company Registration' : 'Corporate Tax, VAT, Business Setup'})...`}
+                className="w-full pl-10 pr-10 py-2 sm:py-2.5 rounded-2xl text-xs sm:text-sm bg-slate-50/90 border border-slate-200/90 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 outline-none transition-all text-slate-900 placeholder:text-slate-400 font-medium shadow-2xs"
               />
               {searchTerm && (
                 <button
                   type="button"
                   onClick={() => setSearchTerm('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded-full hover:bg-slate-100 cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 rounded-full hover:bg-slate-200/60 transition-colors cursor-pointer"
                   aria-label="Clear search"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -378,18 +419,27 @@ export const RegionServicesPage: React.FC<RegionServicesPageProps> = ({ region }
             </div>
 
             {/* Category Swipeable Pills Bar */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex items-center gap-2 overflow-x-auto py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <button
                 type="button"
                 onClick={() => setSelectedCategorySlug('ALL')}
-                className={`px-3 py-1 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer border flex items-center gap-1.5 ${
+                className={`px-3.5 py-1.5 sm:py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer border flex items-center gap-2 group ${
                   selectedCategorySlug === 'ALL'
-                    ? 'bg-[#0b1429] text-white border-[#0b1429] shadow-sm ring-1 ring-amber-400/40'
-                    : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                    ? 'bg-slate-900 text-white border-slate-900 shadow-md shadow-slate-900/15 ring-2 ring-amber-400/40'
+                    : 'bg-white text-slate-700 border-slate-200/90 hover:border-amber-400 hover:text-amber-900 hover:bg-amber-50/40 shadow-2xs'
                 }`}
               >
-                <Layers className="w-3 h-3 text-amber-500" />
-                <span>All {regionName} ({masterServices.length || (isIndia ? '90' : '15')})</span>
+                <Layers className={`w-3.5 h-3.5 transition-colors ${selectedCategorySlug === 'ALL' ? 'text-amber-400' : 'text-slate-400 group-hover:text-amber-600'}`} />
+                <span>All {regionName}</span>
+                <span
+                  className={`text-[10px] px-2 py-0.5 rounded-full font-black transition-colors ${
+                    selectedCategorySlug === 'ALL'
+                      ? 'bg-amber-400 text-slate-950 shadow-xs'
+                      : 'bg-slate-100 text-slate-600 group-hover:bg-amber-100 group-hover:text-amber-900'
+                  }`}
+                >
+                  {masterServices.length || (isIndia ? 90 : 15)}
+                </span>
               </button>
 
               {filteredCategories.map((cat) => {
@@ -400,22 +450,22 @@ export const RegionServicesPage: React.FC<RegionServicesPageProps> = ({ region }
                     key={cat.id}
                     type="button"
                     onClick={() => setSelectedCategorySlug(cat.slug)}
-                    className={`px-3 py-1 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer border flex items-center gap-1.5 ${
+                    className={`px-3.5 py-1.5 sm:py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer border flex items-center gap-2 group ${
                       isActive
-                        ? 'bg-[#0b1429] text-white border-[#0b1429] shadow-sm ring-1 ring-amber-400/40'
-                        : 'bg-white text-slate-700 border-slate-200 hover:border-amber-400 hover:text-amber-800 hover:bg-amber-50/30'
+                        ? 'bg-slate-900 text-white border-slate-900 shadow-md shadow-slate-900/15 ring-2 ring-amber-400/40'
+                        : 'bg-white text-slate-700 border-slate-200/90 hover:border-amber-400 hover:text-amber-900 hover:bg-amber-50/40 shadow-2xs'
                     }`}
                   >
-                    <span className={isActive ? 'text-amber-400' : 'text-slate-500'}>
-                      {getCategoryIcon(cat.slug, 'w-3 h-3')}
+                    <span className={`transition-colors ${isActive ? 'text-amber-400' : 'text-slate-400 group-hover:text-amber-600'}`}>
+                      {getCategoryIcon(cat.slug, 'w-3.5 h-3.5')}
                     </span>
                     <span>{cat.name}</span>
                     {dynamicCount !== undefined && dynamicCount > 0 && (
                       <span
-                        className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
+                        className={`text-[10px] px-2 py-0.5 rounded-full font-black transition-colors ${
                           isActive
-                            ? 'bg-amber-500 text-slate-950'
-                            : 'bg-slate-100 text-slate-600'
+                            ? 'bg-amber-400 text-slate-950 shadow-xs'
+                            : 'bg-slate-100 text-slate-600 group-hover:bg-amber-100 group-hover:text-amber-900'
                         }`}
                       >
                         {dynamicCount}

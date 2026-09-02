@@ -2,6 +2,8 @@ import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ToastProvider } from './context/ToastContext';
 import { ClientAuthProvider } from './context/ClientAuthContext';
+import { RegionProvider } from './context/RegionContext';
+
 
 // Core Public Layout & Home
 import { Layout } from './components/layout/Layout';
@@ -43,8 +45,9 @@ const PageLoadingFallback: React.FC = () => (
 export const App: React.FC = () => {
   return (
     <BrowserRouter>
-      <ToastProvider>
-        <ClientAuthProvider>
+      <RegionProvider>
+        <ToastProvider>
+          <ClientAuthProvider>
           <Suspense fallback={<PageLoadingFallback />}>
             <Routes>
               {/* Public Website Routes */}
@@ -99,7 +102,8 @@ export const App: React.FC = () => {
             </Routes>
           </Suspense>
         </ClientAuthProvider>
-      </ToastProvider>
+        </ToastProvider>
+      </RegionProvider>
     </BrowserRouter>
   );
 };
