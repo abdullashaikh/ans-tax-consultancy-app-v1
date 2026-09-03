@@ -11,7 +11,7 @@ interface ConsultationModalProps {
   isOpen: boolean;
   onClose: () => void;
   defaultService?: string;
-  serviceId?: number;
+  serviceId?: number | string;
   serviceSlug?: string;
   region?: string;
 }
@@ -88,6 +88,18 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         (s) => s.name === formData.service || s.slug === formData.service
       );
 
+      // Ensure serviceId is strictly a positive number if present
+      const rawServiceId = serviceId !== undefined && serviceId !== null && serviceId !== ''
+        ? serviceId
+        : selectedItem?.id;
+      const parsedServiceId = rawServiceId !== undefined && rawServiceId !== null && rawServiceId !== ''
+        ? Number(rawServiceId)
+        : undefined;
+      const validServiceId =
+        parsedServiceId && !isNaN(parsedServiceId) && parsedServiceId > 0
+          ? parsedServiceId
+          : undefined;
+
       // Package lead details with landing page attribution
       const finalMessage = [
         formData.message ? `Requirement: ${formData.message}` : null,
@@ -99,10 +111,10 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         .join(' | ');
 
       const res = await leadsApi.submit({
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        serviceId: serviceId || selectedItem?.id,
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        serviceId: validServiceId,
         serviceInterest: formData.service || defaultService || 'General Consultation',
         message: finalMessage,
       });
@@ -112,7 +124,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
         // Standardized Conversion Tracking (Zero PII payload)
         analytics.consultationBooking({
-          serviceId: serviceId || selectedItem?.id,
+          serviceId: validServiceId,
           serviceName: formData.service || defaultService,
           serviceSlug,
           region,
@@ -123,9 +135,12 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         setErrorMessage(res.message || 'Failed to submit consultation request. Please call us directly.');
       }
     } catch (err: any) {
-      setErrorMessage(
-        err.response?.data?.message || 'Unable to submit inquiry at this time. Please call our direct hotline.'
-      );
+      const apiErrMsg =
+        err.response?.data?.message ||
+        err.response?.data?.error?.message ||
+        err.message ||
+        'Unable to submit inquiry at this time. Please call our direct hotline.';
+      setErrorMessage(apiErrMsg);
     } finally {
       setIsSubmitting(false);
     }
