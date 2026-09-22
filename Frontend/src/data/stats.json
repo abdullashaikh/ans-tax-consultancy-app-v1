@@ -1,37 +1,30 @@
 [
   {
     "id": "experience",
-    "label": "Years of Excellence",
+    "label": "Years of Practice",
     "value": 10,
     "suffix": "+",
-    "description": "Consistent advisory and audit pedigree across industries."
+    "description": "Delivering professional tax, accounting, and regulatory compliance since 2015."
   },
   {
-    "id": "clients",
-    "label": "Corporate Clients Served",
-    "value": 350,
-    "suffix": "+",
-    "description": "Startups, SMEs, and large manufacturing enterprises."
+    "id": "jurisdictions",
+    "label": "Active Jurisdictions",
+    "value": 2,
+    "suffix": "",
+    "description": "Comprehensive corporate practice across India and UAE (Dubai)."
   },
   {
-    "id": "team",
-    "label": "Chartered & Financial Experts",
-    "value": 25,
-    "suffix": "+",
-    "description": "Multidisciplinary team of CAs, CSs, and financial analysts."
-  },
-  {
-    "id": "compliance",
-    "label": "On-Time Compliance Rate",
-    "value": 99.8,
+    "id": "digital-compliance",
+    "label": "Digital Filing Delivery",
+    "value": 100,
     "suffix": "%",
-    "description": "Punctual statutory filings and audit deadlines met."
+    "description": "Modern faceless processing via GSTN, Income Tax e-filing, MCA, and FTA EmaraTax."
   },
   {
-    "id": "industries",
-    "label": "Industry Sectors",
-    "value": 15,
+    "id": "certifications",
+    "label": "Regulatory Certifications",
+    "value": 4,
     "suffix": "+",
-    "description": "Manufacturing, Real Estate, IT, Pharma, Retail, and more."
+    "description": "ICAI registered practice, certified GST practitioners, and ISO quality compliant."
   }
 ]

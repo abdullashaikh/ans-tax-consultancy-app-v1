@@ -1,5 +1,11 @@
-﻿User-agent: *
+User-agent: *
 Allow: /
+Allow: /delhi
+Allow: /delhi/
+Allow: /delhi/*
+Allow: /dubai
+Allow: /dubai/
+Allow: /dubai/*
 Allow: /services
 Allow: /services/
 Allow: /india
@@ -28,6 +34,6 @@ Disallow: /api
 Disallow: /api/
 
 Sitemap: https://www.anstaxconsultancy.com/sitemap.xml
-Sitemap: https://www.anstaxconsultancy.com/service-sitemap.xml
-Sitemap: https://www.anstaxconsultancy.com/resource-sitemap.xml
 Sitemap: https://www.anstaxconsultancy.com/location-sitemap.xml
+Sitemap: https://www.anstaxconsultancy.com/resource-sitemap.xml
+Sitemap: https://www.anstaxconsultancy.com/service-sitemap.xml

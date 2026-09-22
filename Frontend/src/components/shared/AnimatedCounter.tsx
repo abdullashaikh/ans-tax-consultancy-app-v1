@@ -16,12 +16,14 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   decimals = 0,
   className = '',
 }) => {
-  const [count, setCount] = useState<number>(0);
+  const [count, setCount] = useState<number>(value);
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-50px' });
+  const hasAnimated = useRef(false);
 
   useEffect(() => {
-    if (!isInView) return;
+    if (!isInView || hasAnimated.current) return;
+    hasAnimated.current = true;
 
     let startTime: number | null = null;
     let animationFrame: number;

@@ -226,7 +226,7 @@ export const Header: React.FC = () => {
                         <div className="pb-3 border-b border-slate-100">
                           {region === 'UAE' ? (
                             <Link
-                              to="/uae"
+                              to="/dubai"
                               onClick={() => setServicesDropdownOpen(false)}
                               className="flex items-center justify-between p-3 rounded-xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 transition-all group"
                             >
@@ -234,20 +234,20 @@ export const Header: React.FC = () => {
                                 <span className="text-2xl leading-none">🇦🇪</span>
                                 <div>
                                   <div className="text-xs font-bold text-slate-900 group-hover:text-emerald-800">
-                                    UAE Regulatory Practice
+                                    Dubai &amp; UAE Regulatory Practice
                                   </div>
                                   <p className="text-[10px] text-slate-500 font-medium">
-                                    15 FTA Compliant Services (AED)
+                                    Corporate Tax, VAT &amp; Business Setup
                                   </p>
                                 </div>
                               </div>
                               <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-200/70 text-emerald-900">
-                                Active Practice
+                                Explore Dubai Hub →
                               </span>
                             </Link>
                           ) : (
                             <Link
-                              to="/india"
+                              to="/delhi"
                               onClick={() => setServicesDropdownOpen(false)}
                               className="flex items-center justify-between p-3 rounded-xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200 transition-all group"
                             >
@@ -255,15 +255,15 @@ export const Header: React.FC = () => {
                                 <span className="text-2xl leading-none">🇮🇳</span>
                                 <div>
                                   <div className="text-xs font-bold text-slate-900 group-hover:text-amber-800">
-                                    India Regulatory Practice
+                                    Delhi NCR Practice Hub
                                   </div>
                                   <p className="text-[10px] text-slate-500 font-medium">
-                                    90 Chartered Services (INR ₹)
+                                    GST, Income Tax, ROC &amp; Accounting
                                   </p>
                                 </div>
                               </div>
                               <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-200/70 text-amber-900">
-                                Active Practice
+                                Explore Delhi Hub →
                               </span>
                             </Link>
                           )}
@@ -273,14 +273,14 @@ export const Header: React.FC = () => {
                         <div className="space-y-1">
                           <div className="flex items-center justify-between px-1 py-0.5">
                             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                              {region === 'UAE' ? 'UAE Practice Areas' : 'India Practice Areas'}
+                              {region === 'UAE' ? 'Dubai & UAE Services' : 'Delhi NCR Services'}
                             </span>
                             <Link
-                              to={region === 'UAE' ? '/uae' : '/india'}
+                              to={region === 'UAE' ? '/dubai' : '/delhi'}
                               onClick={() => setServicesDropdownOpen(false)}
                               className="text-[11px] font-bold text-amber-700 hover:text-amber-800 flex items-center gap-0.5"
                             >
-                              <span>{region === 'UAE' ? 'All 15 UAE Services' : 'All 90 India Services'}</span>
+                              <span>{region === 'UAE' ? 'All Dubai Services' : 'All Delhi Services'}</span>
                               <ArrowRight className="w-3 h-3" />
                             </Link>
                           </div>
@@ -288,24 +288,24 @@ export const Header: React.FC = () => {
                           <div className="grid grid-cols-2 gap-1.5 pt-1">
                             {(region === 'UAE'
                               ? [
-                                  { label: 'UAE Corporate Tax', path: '/services?category=uae-tax&region=uae', flag: '🇦🇪' },
-                                  { label: 'UAE VAT Returns', path: '/services?category=uae-vat&region=uae', flag: '🇦🇪' },
-                                  { label: 'UAE Business Setup', path: '/services?category=uae-setup&region=uae', flag: '🇦🇪' },
-                                  { label: 'UAE Accounting & Books', path: '/services?category=uae-accounting&region=uae', flag: '🇦🇪' },
-                                  { label: 'UAE Payroll & WPS', path: '/services?category=uae-payroll&region=uae', flag: '🇦🇪' },
-                                  { label: 'ADGM / DIFC Compliance', path: '/services?category=uae-compliance&region=uae', flag: '🇦🇪' },
-                                  { label: 'UAE Audit & Assurance', path: '/services?category=uae-audit&region=uae', flag: '🇦🇪' },
-                                  { label: 'Explore All 15 Services', path: '/uae', flag: '🇦🇪' },
+                                  { label: 'Corporate Tax Dubai', path: '/dubai/corporate-tax', flag: '🇦🇪' },
+                                  { label: 'VAT Registration Dubai', path: '/dubai/vat-registration', flag: '🇦🇪' },
+                                  { label: 'VAT Return Filing (201)', path: '/dubai/vat-return-filing', flag: '🇦🇪' },
+                                  { label: 'Company Formation Dubai', path: '/dubai/company-formation', flag: '🇦🇪' },
+                                  { label: 'Accounting Services Dubai', path: '/dubai/accounting-services', flag: '🇦🇪' },
+                                  { label: 'Bookkeeping Services', path: '/dubai/bookkeeping-services', flag: '🇦🇪' },
+                                  { label: 'Tax Consultant & Audit', path: '/dubai/tax-consultant', flag: '🇦🇪' },
+                                  { label: 'Explore All Dubai Services', path: '/dubai', flag: '🇦🇪' },
                                 ]
                               : [
-                                  { label: 'GST Services', path: '/services?category=gst&region=india', flag: '🇮🇳' },
-                                  { label: 'Income Tax (ITR)', path: '/services?category=income-tax&region=india', flag: '🇮🇳' },
-                                  { label: 'Company Setup (MCA)', path: '/services?category=registration&region=india', flag: '🇮🇳' },
-                                  { label: 'Trademark & IP', path: '/services?category=trademark&region=india', flag: '🇮🇳' },
-                                  { label: 'Accounting & Payroll', path: '/services?category=accounting&region=india', flag: '🇮🇳' },
-                                  { label: 'TDS & TCS Returns', path: '/services?category=tds&region=india', flag: '🇮🇳' },
-                                  { label: 'ROC & MCA Filings', path: '/services?category=roc&region=india', flag: '🇮🇳' },
-                                  { label: 'Explore All 90 Services', path: '/india', flag: '🇮🇳' },
+                                  { label: 'GST Registration Delhi', path: '/delhi/gst-registration', flag: '🇮🇳' },
+                                  { label: 'GST Return Filing Delhi', path: '/delhi/gst-return-filing', flag: '🇮🇳' },
+                                  { label: 'ITR Filing Delhi', path: '/delhi/income-tax-return-filing', flag: '🇮🇳' },
+                                  { label: 'Income Tax Consultant', path: '/delhi/income-tax-consultant', flag: '🇮🇳' },
+                                  { label: 'Company Registration Delhi', path: '/delhi/company-registration', flag: '🇮🇳' },
+                                  { label: 'LLP Registration Delhi', path: '/delhi/llp-registration', flag: '🇮🇳' },
+                                  { label: 'Trademark Registration', path: '/delhi/trademark-registration', flag: '🇮🇳' },
+                                  { label: 'Explore All Delhi Services', path: '/delhi', flag: '🇮🇳' },
                                 ]
                             ).map((item, idx) => (
                               <Link
@@ -588,14 +588,14 @@ export const Header: React.FC = () => {
                       >
                         {/* Primary Regional Link */}
                         <Link
-                          to={region === 'UAE' ? '/uae' : '/india'}
+                          to={region === 'UAE' ? '/dubai' : '/delhi'}
                           onClick={() => setMobileMenuOpen(false)}
                           className="flex items-center justify-between p-2.5 rounded-lg text-xs font-bold text-slate-900 bg-amber-50 border border-amber-300 shadow-xs"
                         >
                           <span>
                             {region === 'UAE'
-                              ? '🇦🇪 All 15 UAE Services (Corporate Tax & VAT)'
-                              : '🇮🇳 All 90 India Services (GST, ITR, MCA)'}
+                              ? '🇦🇪 Dubai & UAE Practice Hub (Corporate Tax & VAT)'
+                              : '🇮🇳 Delhi NCR Practice Hub (GST, ITR, MCA)'}
                           </span>
                           <ArrowRight className="w-3.5 h-3.5 text-amber-700" />
                         </Link>
@@ -604,20 +604,20 @@ export const Header: React.FC = () => {
                         <div className="grid grid-cols-1 gap-1 pt-1">
                           {(region === 'UAE'
                             ? [
-                                { label: 'UAE Corporate Tax (9%)', path: '/services?category=uae-tax&region=uae', flag: '🇦🇪' },
-                                { label: 'UAE VAT Returns (5%)', path: '/services?category=uae-vat&region=uae', flag: '🇦🇪' },
-                                { label: 'UAE Business Setup', path: '/services?category=uae-setup&region=uae', flag: '🇦🇪' },
-                                { label: 'UAE Accounting & Books', path: '/services?category=uae-accounting&region=uae', flag: '🇦🇪' },
-                                { label: 'UAE Payroll & WPS', path: '/services?category=uae-payroll&region=uae', flag: '🇦🇪' },
-                                { label: 'ADGM / DIFC Compliance', path: '/services?category=uae-compliance&region=uae', flag: '🇦🇪' },
+                                { label: 'Corporate Tax Dubai (9%)', path: '/dubai/corporate-tax', flag: '🇦🇪' },
+                                { label: 'VAT Registration Dubai', path: '/dubai/vat-registration', flag: '🇦🇪' },
+                                { label: 'VAT Return Filing (201)', path: '/dubai/vat-return-filing', flag: '🇦🇪' },
+                                { label: 'Company Formation Dubai', path: '/dubai/company-formation', flag: '🇦🇪' },
+                                { label: 'Accounting Services Dubai', path: '/dubai/accounting-services', flag: '🇦🇪' },
+                                { label: 'Tax Consultant & Audit', path: '/dubai/tax-consultant', flag: '🇦🇪' },
                               ]
                             : [
-                                { label: 'GST Services & Returns', path: '/services?category=gst&region=india', flag: '🇮🇳' },
-                                { label: 'Income Tax Filing (ITR)', path: '/services?category=income-tax&region=india', flag: '🇮🇳' },
-                                { label: 'Company Setup (MCA)', path: '/services?category=registration&region=india', flag: '🇮🇳' },
-                                { label: 'Trademark & IP', path: '/services?category=trademark&region=india', flag: '🇮🇳' },
-                                { label: 'Accounting & Payroll', path: '/services?category=accounting&region=india', flag: '🇮🇳' },
-                                { label: 'TDS & TCS Returns', path: '/services?category=tds&region=india', flag: '🇮🇳' },
+                                { label: 'GST Registration Delhi', path: '/delhi/gst-registration', flag: '🇮🇳' },
+                                { label: 'GST Return Filing Delhi', path: '/delhi/gst-return-filing', flag: '🇮🇳' },
+                                { label: 'ITR Filing Delhi', path: '/delhi/income-tax-return-filing', flag: '🇮🇳' },
+                                { label: 'Income Tax Consultant', path: '/delhi/income-tax-consultant', flag: '🇮🇳' },
+                                { label: 'Company Registration Delhi', path: '/delhi/company-registration', flag: '🇮🇳' },
+                                { label: 'Trademark Registration', path: '/delhi/trademark-registration', flag: '🇮🇳' },
                               ]
                           ).map((item, idx) => (
                             <Link

@@ -6,11 +6,10 @@ import { StatItem } from '../../types';
 import { useRegion } from '../../context/RegionContext';
 
 const UAE_STATS: StatItem[] = [
-  { id: '1', value: 15, suffix: '+', label: 'UAE Core Services', description: 'FTA Corporate Tax & VAT' },
-  { id: '2', value: 99.8, suffix: '%', label: 'FTA Compliance Rate', description: 'Zero penalty filing history' },
-  { id: '3', value: 500, suffix: '+', label: 'UAE & GCC Clients', description: 'Mainland & Freezone entities' },
-  { id: '4', value: 100, suffix: '%', label: 'On-Time Return Filings', description: 'Strict statutory timeline adherence' },
-  { id: '5', value: 9, suffix: '%', label: 'Optimized Corporate Tax', description: 'QFZP and corporate relief strategy' },
+  { id: '1', value: 15, suffix: '+', label: 'UAE Practice Services', description: 'FTA Corporate Tax, VAT, Accounting & Company Setup' },
+  { id: '2', value: 9, suffix: '%', label: 'Corporate Tax Structuring', description: 'Small Business Relief & 0% Qualifying Free Zone Advisory' },
+  { id: '3', value: 100, suffix: '%', label: 'Digital FTA Filing Delivery', description: 'Faceless filing via EmaraTax portal' },
+  { id: '4', value: 7, suffix: ' Yrs', label: 'IFRS Record Retention', description: 'Statutory compliance under UAE Tax Procedures Law' },
 ];
 
 export const StatsBar: React.FC = () => {

@@ -67,7 +67,7 @@ export const HomeContact: React.FC = () => {
           badge="Get in Touch"
           title="Direct Advisory &"
           highlightedText="Consultation Options"
-          subtitle="Speak directly with our chartered tax accountants in Ahmedabad or Dubai. We respond promptly via Phone, WhatsApp, or scheduled consultation."
+          subtitle="Speak directly with our chartered tax consultants and regulatory advisors for India (Delhi NCR) and the UAE (Dubai). We respond promptly via Phone, WhatsApp, or scheduled consultation."
           align="center"
         />
 
@@ -119,22 +119,24 @@ export const HomeContact: React.FC = () => {
               </a>
             </div>
 
-            {/* Practice Locations */}
+            {/* Practice Presence & Registered Office */}
             <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-4">
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-amber-600" />
-                <span>Our Regional Offices</span>
+                <span>Practice Locations & Office</span>
               </h4>
 
               <div className="space-y-3 text-xs">
                 <div className="p-3 bg-white rounded-xl border border-slate-200/80">
-                  <strong className="text-slate-900 block font-bold">🇮🇳 India Headquarters</strong>
-                  <span className="text-slate-600">ANS House, C.G. Road, Navrangpura, Ahmedabad, Gujarat 380009</span>
+                  <strong className="text-slate-900 block font-bold">🇮🇳 Registered Corporate Office (Delhi, India)</strong>
+                  <span className="text-slate-600 leading-relaxed block">{firmData.address}</span>
+                  <span className="text-[11px] text-amber-800 font-medium mt-1 block">Serving East Delhi, Central Delhi, South Delhi, West Delhi, North Delhi & Delhi NCR</span>
                 </div>
 
                 <div className="p-3 bg-white rounded-xl border border-slate-200/80">
-                  <strong className="text-slate-900 block font-bold">🇦🇪 UAE Practice Office</strong>
-                  <span className="text-slate-600">Business Bay, Sheikh Zayed Road, Dubai, United Arab Emirates</span>
+                  <strong className="text-slate-900 block font-bold">🇦🇪 UAE Practice Desk (Dubai, UAE)</strong>
+                  <span className="text-slate-600 leading-relaxed block">Cross-Border Corporate Advisory & FTA Compliance</span>
+                  <span className="text-[11px] text-emerald-800 font-medium mt-1 block">Specialized digital advisory for Mainland & Free Zone enterprises across Dubai & UAE</span>
                 </div>
               </div>
             </div>

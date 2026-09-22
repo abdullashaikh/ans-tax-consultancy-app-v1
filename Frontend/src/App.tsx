@@ -19,6 +19,8 @@ const TaxCalculator = lazy(() => import('./pages/TaxCalculator').then((m) => ({ 
 const TrackStatus = lazy(() => import('./pages/TrackStatus').then((m) => ({ default: m.TrackStatus })));
 const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })));
 const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })));
+const LocationHubPage = lazy(() => import('./pages/LocationHubPage').then((m) => ({ default: m.LocationHubPage })));
+const LocationServicePage = lazy(() => import('./pages/LocationServicePage').then((m) => ({ default: m.LocationServicePage })));
 
 // Lazy-loaded Client Portal Components & Pages
 const ClientProtectedRoute = lazy(() => import('./components/portal/ClientProtectedRoute').then((m) => ({ default: m.ClientProtectedRoute })));
@@ -60,6 +62,12 @@ export const App: React.FC = () => {
                 <Route path="services" element={<AllServicesPage />} />
                 <Route path="india" element={<RegionServicesPage region="INDIA" />} />
                 <Route path="uae" element={<RegionServicesPage region="UAE" />} />
+
+                {/* Dedicated Local SEO Location Hubs & Service Routes */}
+                <Route path="delhi" element={<LocationHubPage location="delhi" />} />
+                <Route path="delhi/:slug" element={<LocationServicePage location="delhi" />} />
+                <Route path="dubai" element={<LocationHubPage location="dubai" />} />
+                <Route path="dubai/:slug" element={<LocationServicePage location="dubai" />} />
 
                 {/* Dynamic Individual Service Routes */}
                 <Route path="india/:slug" element={<ServiceDetailPage region="INDIA" />} />

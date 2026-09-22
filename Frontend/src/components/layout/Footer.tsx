@@ -183,64 +183,83 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Column 3: Services (3 cols) */}
+          {/* Column 3: Regional Practices & Key Services (3 cols) */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-              Practice Areas
+              Delhi &amp; Dubai Practices
             </h3>
-            <ul className="space-y-2.5 text-sm font-medium">
+            <ul className="space-y-2 text-xs font-medium">
               <li>
                 <Link
-                  to="/services"
-                  className="text-amber-700 hover:text-amber-850 font-bold transition-colors flex items-center gap-1.5 group"
+                  to="/delhi"
+                  className="text-amber-800 hover:text-amber-900 font-bold transition-colors flex items-center gap-1.5 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                  <span>All 105+ Services Catalogue</span>
+                  <span>🇮🇳 Delhi Tax &amp; Accounting Practice</span>
                 </Link>
               </li>
-              <li>
+              <li className="pl-3 space-y-1 text-slate-600">
+                <div>
+                  <Link to="/delhi/gst-registration" className="hover:text-amber-700 transition-colors">
+                    GST Registration Delhi
+                  </Link>
+                </div>
+                <div>
+                  <Link to="/delhi/gst-return-filing" className="hover:text-amber-700 transition-colors">
+                    GST Return Filing Delhi
+                  </Link>
+                </div>
+                <div>
+                  <Link to="/delhi/income-tax-return-filing" className="hover:text-amber-700 transition-colors">
+                    ITR Filing Delhi
+                  </Link>
+                </div>
+                <div>
+                  <Link to="/delhi/company-registration" className="hover:text-amber-700 transition-colors">
+                    Company Registration Delhi
+                  </Link>
+                </div>
+              </li>
+
+              <li className="pt-1.5">
                 <Link
-                  to="/india"
-                  className="text-slate-600 hover:text-amber-700 transition-colors flex items-center gap-1.5 group"
+                  to="/dubai"
+                  className="text-emerald-800 hover:text-emerald-900 font-bold transition-colors flex items-center gap-1.5 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400 group-hover:bg-amber-600 transition-colors"></span>
-                  <span>🇮🇳 India Practice (GST, ITR, MCA)</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                  <span>🇦🇪 Dubai &amp; UAE Advisory Desk</span>
                 </Link>
               </li>
-              <li>
-                <Link
-                  to="/uae"
-                  className="text-slate-600 hover:text-amber-700 transition-colors flex items-center gap-1.5 group"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400 group-hover:bg-amber-600 transition-colors"></span>
-                  <span>🇦🇪 UAE Practice (Corporate Tax, VAT)</span>
-                </Link>
+              <li className="pl-3 space-y-1 text-slate-600">
+                <div>
+                  <Link to="/dubai/corporate-tax" className="hover:text-amber-700 transition-colors">
+                    Corporate Tax Consultant Dubai
+                  </Link>
+                </div>
+                <div>
+                  <Link to="/dubai/corporate-tax-registration" className="hover:text-amber-700 transition-colors">
+                    Corporate Tax Registration Dubai
+                  </Link>
+                </div>
+                <div>
+                  <Link to="/dubai/vat-registration" className="hover:text-amber-700 transition-colors">
+                    VAT Registration Dubai
+                  </Link>
+                </div>
+                <div>
+                  <Link to="/dubai/company-formation" className="hover:text-amber-700 transition-colors">
+                    Company Formation Dubai
+                  </Link>
+                </div>
               </li>
-              <li>
+
+              <li className="pt-2 border-t border-slate-200">
                 <Link
-                  to="/india/gst-registration"
-                  className="text-slate-600 hover:text-amber-700 transition-colors flex items-center gap-1.5 group"
+                  to="/services"
+                  className="text-slate-700 hover:text-amber-700 transition-colors flex items-center gap-1 font-bold"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400 group-hover:bg-amber-600 transition-colors"></span>
-                  <span>GST Registration</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/india/private-limited-company-registration"
-                  className="text-slate-600 hover:text-amber-700 transition-colors flex items-center gap-1.5 group"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400 group-hover:bg-amber-600 transition-colors"></span>
-                  <span>Company Registration</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/uae/corporate-tax-registration"
-                  className="text-slate-600 hover:text-amber-700 transition-colors flex items-center gap-1.5 group"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400 group-hover:bg-amber-600 transition-colors"></span>
-                  <span>UAE Corporate Tax Registration</span>
+                  <span>Complete Services Catalogue</span>
+                  <span>→</span>
                 </Link>
               </li>
             </ul>
