@@ -113,26 +113,53 @@ export const LocationServicePage: React.FC<LocationServicePageProps> = ({ locati
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    'itemListElement': [
-      {
-        '@type': 'ListItem',
-        'position': 1,
-        'name': 'Home',
-        'item': 'https://www.anstaxconsultancy.com/',
-      },
-      {
-        '@type': 'ListItem',
-        'position': 2,
-        'name': `${cityName} Services`,
-        'item': `https://www.anstaxconsultancy.com/${location}/`,
-      },
-      {
-        '@type': 'ListItem',
-        'position': 3,
-        'name': service.name,
-        'item': canonicalUrl,
-      },
-    ],
+    'itemListElement': isDelhi
+      ? [
+          {
+            '@type': 'ListItem',
+            'position': 1,
+            'name': 'Home',
+            'item': 'https://www.anstaxconsultancy.com/',
+          },
+          {
+            '@type': 'ListItem',
+            'position': 2,
+            'name': 'India',
+            'item': 'https://www.anstaxconsultancy.com/india',
+          },
+          {
+            '@type': 'ListItem',
+            'position': 3,
+            'name': 'Delhi',
+            'item': 'https://www.anstaxconsultancy.com/delhi/',
+          },
+          {
+            '@type': 'ListItem',
+            'position': 4,
+            'name': service.name,
+            'item': canonicalUrl,
+          },
+        ]
+      : [
+          {
+            '@type': 'ListItem',
+            'position': 1,
+            'name': 'Home',
+            'item': 'https://www.anstaxconsultancy.com/',
+          },
+          {
+            '@type': 'ListItem',
+            'position': 2,
+            'name': `${cityName} Services`,
+            'item': `https://www.anstaxconsultancy.com/${location}/`,
+          },
+          {
+            '@type': 'ListItem',
+            'position': 3,
+            'name': service.name,
+            'item': canonicalUrl,
+          },
+        ],
   };
 
   const faqSchema = {
@@ -164,10 +191,18 @@ export const LocationServicePage: React.FC<LocationServicePageProps> = ({ locati
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <Breadcrumb
-            items={[
-              { label: cityName, path: hubPath },
-              { label: service.name },
-            ]}
+            items={
+              isDelhi
+                ? [
+                    { label: 'India', path: '/india' },
+                    { label: 'Delhi', path: '/delhi' },
+                    { label: service.name },
+                  ]
+                : [
+                    { label: 'Dubai / UAE', path: '/dubai' },
+                    { label: service.name },
+                  ]
+            }
             className="mb-4"
           />
 

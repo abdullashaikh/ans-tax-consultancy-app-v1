@@ -136,20 +136,41 @@ export const LocationHubPage: React.FC<LocationHubPageProps> = ({ location }) =>
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    'itemListElement': [
-      {
-        '@type': 'ListItem',
-        'position': 1,
-        'name': 'Home',
-        'item': 'https://www.anstaxconsultancy.com/',
-      },
-      {
-        '@type': 'ListItem',
-        'position': 2,
-        'name': `${hubData.city} Services`,
-        'item': canonicalUrl,
-      },
-    ],
+    'itemListElement': isDelhi
+      ? [
+          {
+            '@type': 'ListItem',
+            'position': 1,
+            'name': 'Home',
+            'item': 'https://www.anstaxconsultancy.com/',
+          },
+          {
+            '@type': 'ListItem',
+            'position': 2,
+            'name': 'India',
+            'item': 'https://www.anstaxconsultancy.com/india',
+          },
+          {
+            '@type': 'ListItem',
+            'position': 3,
+            'name': 'Delhi Services',
+            'item': canonicalUrl,
+          },
+        ]
+      : [
+          {
+            '@type': 'ListItem',
+            'position': 1,
+            'name': 'Home',
+            'item': 'https://www.anstaxconsultancy.com/',
+          },
+          {
+            '@type': 'ListItem',
+            'position': 2,
+            'name': `${hubData.city} Services`,
+            'item': canonicalUrl,
+          },
+        ],
   };
 
   const faqSchema = {
@@ -180,7 +201,17 @@ export const LocationHubPage: React.FC<LocationHubPageProps> = ({ location }) =>
         <div className="absolute top-0 right-1/4 w-[450px] h-[450px] bg-amber-500/10 rounded-full blur-[140px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <Breadcrumb items={[{ label: hubData.city }]} className="mb-4" />
+          <Breadcrumb
+            items={
+              isDelhi
+                ? [
+                    { label: 'India', path: '/india' },
+                    { label: 'Delhi' },
+                  ]
+                : [{ label: 'Dubai / UAE' }]
+            }
+            className="mb-4"
+          />
 
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-900 text-xs font-bold uppercase tracking-wider mb-4 shadow-xs">

@@ -247,7 +247,7 @@ export const Header: React.FC = () => {
                             </Link>
                           ) : (
                             <Link
-                              to="/delhi"
+                              to="/india"
                               onClick={() => setServicesDropdownOpen(false)}
                               className="flex items-center justify-between p-3 rounded-xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200 transition-all group"
                             >
@@ -255,15 +255,15 @@ export const Header: React.FC = () => {
                                 <span className="text-2xl leading-none">🇮🇳</span>
                                 <div>
                                   <div className="text-xs font-bold text-slate-900 group-hover:text-amber-800">
-                                    Delhi NCR Practice Hub
+                                    India Regulatory Practice
                                   </div>
                                   <p className="text-[10px] text-slate-500 font-medium">
-                                    GST, Income Tax, ROC &amp; Accounting
+                                    90 Chartered Services (INR ₹)
                                   </p>
                                 </div>
                               </div>
                               <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-200/70 text-amber-900">
-                                Explore Delhi Hub →
+                                Explore India Hub →
                               </span>
                             </Link>
                           )}
@@ -273,14 +273,14 @@ export const Header: React.FC = () => {
                         <div className="space-y-1">
                           <div className="flex items-center justify-between px-1 py-0.5">
                             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                              {region === 'UAE' ? 'Dubai & UAE Services' : 'Delhi NCR Services'}
+                              {region === 'UAE' ? 'Dubai & UAE Services' : 'India Practice Areas'}
                             </span>
                             <Link
-                              to={region === 'UAE' ? '/dubai' : '/delhi'}
+                              to={region === 'UAE' ? '/dubai' : '/india'}
                               onClick={() => setServicesDropdownOpen(false)}
                               className="text-[11px] font-bold text-amber-700 hover:text-amber-800 flex items-center gap-0.5"
                             >
-                              <span>{region === 'UAE' ? 'All Dubai Services' : 'All Delhi Services'}</span>
+                              <span>{region === 'UAE' ? 'All Dubai Services' : 'All India Services'}</span>
                               <ArrowRight className="w-3 h-3" />
                             </Link>
                           </div>
@@ -298,14 +298,14 @@ export const Header: React.FC = () => {
                                   { label: 'Explore All Dubai Services', path: '/dubai', flag: '🇦🇪' },
                                 ]
                               : [
-                                  { label: 'GST Registration Delhi', path: '/delhi/gst-registration', flag: '🇮🇳' },
-                                  { label: 'GST Return Filing Delhi', path: '/delhi/gst-return-filing', flag: '🇮🇳' },
-                                  { label: 'ITR Filing Delhi', path: '/delhi/income-tax-return-filing', flag: '🇮🇳' },
-                                  { label: 'Income Tax Consultant', path: '/delhi/income-tax-consultant', flag: '🇮🇳' },
-                                  { label: 'Company Registration Delhi', path: '/delhi/company-registration', flag: '🇮🇳' },
-                                  { label: 'LLP Registration Delhi', path: '/delhi/llp-registration', flag: '🇮🇳' },
-                                  { label: 'Trademark Registration', path: '/delhi/trademark-registration', flag: '🇮🇳' },
-                                  { label: 'Explore All Delhi Services', path: '/delhi', flag: '🇮🇳' },
+                                  { label: 'GST Registration & Filing', path: '/india?category=gst', flag: '🇮🇳' },
+                                  { label: 'Income Tax Return (ITR)', path: '/india?category=income-tax', flag: '🇮🇳' },
+                                  { label: 'Company Setup (MCA)', path: '/india?category=registration', flag: '🇮🇳' },
+                                  { label: 'LLP Incorporation', path: '/india?category=registration', flag: '🇮🇳' },
+                                  { label: 'Trademark & IP Rights', path: '/india?category=trademark', flag: '🇮🇳' },
+                                  { label: 'Accounting & Bookkeeping', path: '/india?category=accounting', flag: '🇮🇳' },
+                                  { label: 'TDS & TCS Returns', path: '/india?category=tds', flag: '🇮🇳' },
+                                  { label: 'Explore All 90 India Services', path: '/india', flag: '🇮🇳' },
                                 ]
                             ).map((item, idx) => (
                               <Link
@@ -326,15 +326,25 @@ export const Header: React.FC = () => {
 
                         {/* Dropdown Footer */}
                         <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
-                          <button
-                            onClick={() => {
-                              setServicesDropdownOpen(false);
-                              openSelector();
-                            }}
-                            className="text-slate-500 hover:text-amber-700 font-semibold flex items-center gap-1 cursor-pointer"
-                          >
-                            <span>{region === 'UAE' ? '🇮🇳 Switch to India Site' : '🇦🇪 Switch to UAE Site'}</span>
-                          </button>
+                          {region !== 'UAE' ? (
+                            <Link
+                              to="/delhi"
+                              onClick={() => setServicesDropdownOpen(false)}
+                              className="text-slate-500 hover:text-amber-700 font-semibold flex items-center gap-1 text-[11px]"
+                            >
+                              <span>Delhi NCR Local Office →</span>
+                            </Link>
+                          ) : (
+                            <button
+                              onClick={() => {
+                                setServicesDropdownOpen(false);
+                                openSelector();
+                              }}
+                              className="text-slate-500 hover:text-amber-700 font-semibold flex items-center gap-1 cursor-pointer"
+                            >
+                              <span>🇮🇳 Switch to India Site</span>
+                            </button>
+                          )}
 
                           <button
                             onClick={() => {
@@ -588,14 +598,14 @@ export const Header: React.FC = () => {
                       >
                         {/* Primary Regional Link */}
                         <Link
-                          to={region === 'UAE' ? '/dubai' : '/delhi'}
+                          to={region === 'UAE' ? '/dubai' : '/india'}
                           onClick={() => setMobileMenuOpen(false)}
                           className="flex items-center justify-between p-2.5 rounded-lg text-xs font-bold text-slate-900 bg-amber-50 border border-amber-300 shadow-xs"
                         >
                           <span>
                             {region === 'UAE'
                               ? '🇦🇪 Dubai & UAE Practice Hub (Corporate Tax & VAT)'
-                              : '🇮🇳 Delhi NCR Practice Hub (GST, ITR, MCA)'}
+                              : '🇮🇳 India Regulatory Practice (90 Services)'}
                           </span>
                           <ArrowRight className="w-3.5 h-3.5 text-amber-700" />
                         </Link>
@@ -612,12 +622,12 @@ export const Header: React.FC = () => {
                                 { label: 'Tax Consultant & Audit', path: '/dubai/tax-consultant', flag: '🇦🇪' },
                               ]
                             : [
-                                { label: 'GST Registration Delhi', path: '/delhi/gst-registration', flag: '🇮🇳' },
-                                { label: 'GST Return Filing Delhi', path: '/delhi/gst-return-filing', flag: '🇮🇳' },
-                                { label: 'ITR Filing Delhi', path: '/delhi/income-tax-return-filing', flag: '🇮🇳' },
-                                { label: 'Income Tax Consultant', path: '/delhi/income-tax-consultant', flag: '🇮🇳' },
-                                { label: 'Company Registration Delhi', path: '/delhi/company-registration', flag: '🇮🇳' },
-                                { label: 'Trademark Registration', path: '/delhi/trademark-registration', flag: '🇮🇳' },
+                                { label: 'GST Registration & Filing', path: '/india?category=gst', flag: '🇮🇳' },
+                                { label: 'Income Tax Return (ITR)', path: '/india?category=income-tax', flag: '🇮🇳' },
+                                { label: 'Company & LLP Setup', path: '/india?category=registration', flag: '🇮🇳' },
+                                { label: 'Trademark & IP Rights', path: '/india?category=trademark', flag: '🇮🇳' },
+                                { label: 'Accounting & Bookkeeping', path: '/india?category=accounting', flag: '🇮🇳' },
+                                { label: 'Delhi NCR Practice Office', path: '/delhi', flag: '🇮🇳' },
                               ]
                           ).map((item, idx) => (
                             <Link

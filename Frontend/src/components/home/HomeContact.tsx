@@ -67,7 +67,7 @@ export const HomeContact: React.FC = () => {
           badge="Get in Touch"
           title="Direct Advisory &"
           highlightedText="Consultation Options"
-          subtitle="Speak directly with our chartered tax consultants and regulatory advisors for India (Delhi NCR) and the UAE (Dubai). We respond promptly via Phone, WhatsApp, or scheduled consultation."
+          subtitle="Speak directly with our chartered tax consultants and regulatory advisors for India and the UAE (Dubai). We respond promptly via Phone, WhatsApp, or scheduled consultation."
           align="center"
         />
 
@@ -128,7 +128,7 @@ export const HomeContact: React.FC = () => {
 
               <div className="space-y-3 text-xs">
                 <div className="p-3 bg-white rounded-xl border border-slate-200/80">
-                  <strong className="text-slate-900 block font-bold">🇮🇳 Registered Corporate Office (Delhi, India)</strong>
+                  <strong className="text-slate-900 block font-bold">🇮🇳 Registered Corporate Office (India)</strong>
                   <span className="text-slate-600 leading-relaxed block">{firmData.address}</span>
                   <span className="text-[11px] text-amber-800 font-medium mt-1 block">Serving East Delhi, Central Delhi, South Delhi, West Delhi, North Delhi & Delhi NCR</span>
                 </div>

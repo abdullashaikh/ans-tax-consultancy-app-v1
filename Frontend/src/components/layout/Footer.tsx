@@ -186,37 +186,42 @@ export const Footer: React.FC = () => {
           {/* Column 3: Regional Practices & Key Services (3 cols) */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-              Delhi &amp; Dubai Practices
+              Regional Practices (India &amp; UAE)
             </h3>
             <ul className="space-y-2 text-xs font-medium">
               <li>
                 <Link
-                  to="/delhi"
+                  to="/india"
                   className="text-amber-800 hover:text-amber-900 font-bold transition-colors flex items-center gap-1.5 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                  <span>🇮🇳 Delhi Tax &amp; Accounting Practice</span>
+                  <span>🇮🇳 India Regulatory Practice</span>
                 </Link>
               </li>
               <li className="pl-3 space-y-1 text-slate-600">
                 <div>
-                  <Link to="/delhi/gst-registration" className="hover:text-amber-700 transition-colors">
-                    GST Registration Delhi
+                  <Link to="/india?category=gst" className="hover:text-amber-700 transition-colors">
+                    GST Registration &amp; Filing
                   </Link>
                 </div>
                 <div>
-                  <Link to="/delhi/gst-return-filing" className="hover:text-amber-700 transition-colors">
-                    GST Return Filing Delhi
+                  <Link to="/india?category=income-tax" className="hover:text-amber-700 transition-colors">
+                    Income Tax Return (ITR) Filing
                   </Link>
                 </div>
                 <div>
-                  <Link to="/delhi/income-tax-return-filing" className="hover:text-amber-700 transition-colors">
-                    ITR Filing Delhi
+                  <Link to="/india?category=registration" className="hover:text-amber-700 transition-colors">
+                    Company &amp; LLP Incorporation (MCA)
                   </Link>
                 </div>
                 <div>
-                  <Link to="/delhi/company-registration" className="hover:text-amber-700 transition-colors">
-                    Company Registration Delhi
+                  <Link to="/india?category=accounting" className="hover:text-amber-700 transition-colors">
+                    Accounting &amp; Bookkeeping Services
+                  </Link>
+                </div>
+                <div>
+                  <Link to="/delhi" className="text-amber-700 hover:text-amber-800 transition-colors font-medium">
+                    Delhi NCR Local Practice Office →
                   </Link>
                 </div>
               </li>
@@ -233,22 +238,22 @@ export const Footer: React.FC = () => {
               <li className="pl-3 space-y-1 text-slate-600">
                 <div>
                   <Link to="/dubai/corporate-tax" className="hover:text-amber-700 transition-colors">
-                    Corporate Tax Consultant Dubai
-                  </Link>
-                </div>
-                <div>
-                  <Link to="/dubai/corporate-tax-registration" className="hover:text-amber-700 transition-colors">
-                    Corporate Tax Registration Dubai
+                    Corporate Tax Consultant Dubai (9%)
                   </Link>
                 </div>
                 <div>
                   <Link to="/dubai/vat-registration" className="hover:text-amber-700 transition-colors">
-                    VAT Registration Dubai
+                    VAT Registration &amp; Return Filing
                   </Link>
                 </div>
                 <div>
                   <Link to="/dubai/company-formation" className="hover:text-amber-700 transition-colors">
-                    Company Formation Dubai
+                    Company Formation &amp; Setup Dubai
+                  </Link>
+                </div>
+                <div>
+                  <Link to="/dubai/accounting-services" className="hover:text-amber-700 transition-colors">
+                    Accounting &amp; Audit Services Dubai
                   </Link>
                 </div>
               </li>
