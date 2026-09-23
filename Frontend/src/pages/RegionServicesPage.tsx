@@ -35,6 +35,7 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { SEO } from '../components/shared/SEO';
+import { Breadcrumb } from '../components/shared/Breadcrumb';
 import { ConsultationModal } from '../components/shared/ConsultationModal';
 import { catalogueApi } from '../api/catalogue.api';
 import { PublicServiceCategory, PublicServiceListItem } from '../types';
@@ -300,12 +301,32 @@ export const RegionServicesPage: React.FC<RegionServicesPageProps> = ({ region }
 
   const activeCategoryObj = categories.find((c) => c.slug === selectedCategorySlug);
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      {
+        '@type': 'ListItem',
+        'position': 1,
+        'name': 'Home',
+        'item': 'https://www.anstaxconsultancy.com/',
+      },
+      {
+        '@type': 'ListItem',
+        'position': 2,
+        'name': isIndia ? 'India' : 'UAE',
+        'item': `https://www.anstaxconsultancy.com${canonicalPath}`,
+      },
+    ],
+  };
+
   return (
     <>
       <SEO
         title={pageTitle}
         description={pageDesc}
         canonicalPath={canonicalPath}
+        schema={[breadcrumbSchema]}
       />
 
       <div className="bg-[#f8fafc] min-h-screen pb-20">
@@ -313,13 +334,10 @@ export const RegionServicesPage: React.FC<RegionServicesPageProps> = ({ region }
         <section className="relative pt-8 sm:pt-14 pb-6 sm:pb-12 bg-white border-b border-slate-200/80 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             {/* Breadcrumb */}
-            <div className="flex items-center gap-2 text-xs text-slate-500 mb-2.5 font-medium">
-              <Link to="/" className="hover:text-amber-700 transition-colors">
-                Home
-              </Link>
-              <span>/</span>
-              <span className="text-amber-800 font-bold">{regionName} Practice</span>
-            </div>
+            <Breadcrumb
+              items={[{ label: isIndia ? 'India' : 'UAE' }]}
+              className="mb-3"
+            />
 
             <div className="max-w-3xl space-y-2.5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold uppercase tracking-wider shadow-sm">

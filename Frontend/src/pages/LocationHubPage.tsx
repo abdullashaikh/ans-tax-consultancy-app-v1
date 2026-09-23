@@ -73,7 +73,7 @@ export const LocationHubPage: React.FC<LocationHubPageProps> = ({ location }) =>
   };
 
   // Structured Data Schema
-  const canonicalUrl = `https://www.anstaxconsultancy.com/${isDelhi ? 'delhi' : 'dubai'}/`;
+  const canonicalUrl = `https://www.anstaxconsultancy.com/${isDelhi ? 'delhi' : 'dubai'}`;
 
   const localBusinessSchema = isDelhi
     ? {
@@ -153,7 +153,7 @@ export const LocationHubPage: React.FC<LocationHubPageProps> = ({ location }) =>
           {
             '@type': 'ListItem',
             'position': 3,
-            'name': 'Delhi Services',
+            'name': 'Delhi',
             'item': canonicalUrl,
           },
         ]
@@ -167,7 +167,7 @@ export const LocationHubPage: React.FC<LocationHubPageProps> = ({ location }) =>
           {
             '@type': 'ListItem',
             'position': 2,
-            'name': `${hubData.city} Services`,
+            'name': 'Dubai',
             'item': canonicalUrl,
           },
         ],
@@ -208,7 +208,7 @@ export const LocationHubPage: React.FC<LocationHubPageProps> = ({ location }) =>
                     { label: 'India', path: '/india' },
                     { label: 'Delhi' },
                   ]
-                : [{ label: 'Dubai / UAE' }]
+                : [{ label: 'Dubai' }]
             }
             className="mb-4"
           />
@@ -237,7 +237,7 @@ export const LocationHubPage: React.FC<LocationHubPageProps> = ({ location }) =>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-800 shadow-xs">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>ICAI & GST Certified Partners</span>
+                <span>{isDelhi ? 'ICAI & GST Certified Partners' : 'FTA & Corporate Tax Advisors'}</span>
               </div>
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-800 shadow-xs">
                 <Clock className="w-4 h-4 text-amber-600" />
@@ -271,7 +271,7 @@ export const LocationHubPage: React.FC<LocationHubPageProps> = ({ location }) =>
             {hubData.coreServices.map((service) => (
               <Link
                 key={service.slug}
-                to={`/${location}/${service.slug}/`}
+                to={`/${location}/${service.slug}`}
                 className="group relative p-6 sm:p-7 rounded-3xl bg-slate-50 hover:bg-white border border-slate-200/90 hover:border-amber-400 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
               >
                 <div>

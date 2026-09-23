@@ -55,9 +55,14 @@ export const SEO: React.FC<SEOProps> = ({
     );
 
     // 3. Clean Self-Referencing Canonical URL (strip query parameters & hashes)
-    const rawPath = canonicalPath.split('?')[0].split('#')[0];
-    const normalizedPath = rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
-    const canonicalUrl = rawPath === '' ? `${BASE_URL}/` : `${BASE_URL}${normalizedPath.endsWith('/') ? normalizedPath : `${normalizedPath}/`}`;
+    const rawPath = canonicalPath.split('?')[0].split('#')[0].trim();
+    let canonicalUrl: string;
+    if (!rawPath || rawPath === '/') {
+      canonicalUrl = `${BASE_URL}/`;
+    } else {
+      const cleanPath = rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
+      canonicalUrl = `${BASE_URL}${cleanPath.replace(/\/+$/, '')}`;
+    }
     
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
@@ -80,6 +85,7 @@ export const SEO: React.FC<SEOProps> = ({
     setMetaTag('name', 'twitter:title', title);
     setMetaTag('name', 'twitter:description', description);
     setMetaTag('name', 'twitter:image', ogImage.startsWith('http') ? ogImage : `${BASE_URL}${ogImage}`);
+    setMetaTag('name', 'twitter:url', canonicalUrl);
 
     // 6. Dynamic JSON-LD Schema (if provided)
     const schemaScriptId = 'dynamic-route-schema';
@@ -102,7 +108,7 @@ export const SEO: React.FC<SEOProps> = ({
         activeDynamicSchema.remove();
       }
     };
-  }, [title, description, keywords, canonicalPath, ogType, ogImage, schema]);
+  }, [title, description, keywords, canonicalPath, ogType, ogImage, schema, noindex]);
 
   return null;
 };

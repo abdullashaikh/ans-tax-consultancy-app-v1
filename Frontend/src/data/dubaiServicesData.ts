@@ -84,8 +84,8 @@ export const DUBAI_HUB_DATA: DubaiHubData = {
   city: 'Dubai',
   regionName: 'Dubai & UAE',
   h1: 'Tax & Accounting Services in Dubai',
-  seoTitle: 'Tax Consultant in Dubai | UAE Corporate Tax & VAT Services',
-  metaDescription: 'Expert tax consultant in Dubai. ANS Tax Consultancy provides UAE Corporate Tax (9%), VAT registration, IFRS accounting, and business setup across the UAE.',
+  seoTitle: 'Tax & Accounting Services in Dubai | ANS Tax Consultancy',
+  metaDescription: 'VAT, Corporate Tax, accounting, bookkeeping and business services for businesses in Dubai and the UAE.',
   keywords: 'tax consultant Dubai, accounting services Dubai, bookkeeping services Dubai, VAT registration Dubai, corporate tax Dubai, business setup Dubai, company formation Dubai',
   canonicalPath: '/dubai',
   intro: {

@@ -55,8 +55,8 @@ export const LocationServicePage: React.FC<LocationServicePageProps> = ({ locati
   }
 
   const cityName = isDelhi ? 'Delhi' : 'Dubai';
-  const hubPath = `/${location}/`;
-  const canonicalUrl = `https://www.anstaxconsultancy.com/${location}/${service.slug}/`;
+  const hubPath = `/${location}`;
+  const canonicalUrl = `https://www.anstaxconsultancy.com/${location}/${service.slug}`;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -131,7 +131,7 @@ export const LocationServicePage: React.FC<LocationServicePageProps> = ({ locati
             '@type': 'ListItem',
             'position': 3,
             'name': 'Delhi',
-            'item': 'https://www.anstaxconsultancy.com/delhi/',
+            'item': 'https://www.anstaxconsultancy.com/delhi',
           },
           {
             '@type': 'ListItem',
@@ -150,8 +150,8 @@ export const LocationServicePage: React.FC<LocationServicePageProps> = ({ locati
           {
             '@type': 'ListItem',
             'position': 2,
-            'name': `${cityName} Services`,
-            'item': `https://www.anstaxconsultancy.com/${location}/`,
+            'name': 'Dubai',
+            'item': 'https://www.anstaxconsultancy.com/dubai',
           },
           {
             '@type': 'ListItem',
@@ -199,7 +199,7 @@ export const LocationServicePage: React.FC<LocationServicePageProps> = ({ locati
                     { label: service.name },
                   ]
                 : [
-                    { label: 'Dubai / UAE', path: '/dubai' },
+                    { label: 'Dubai', path: '/dubai' },
                     { label: service.name },
                   ]
             }
