@@ -1,8 +1,9 @@
-import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import React, { Suspense, lazy, useEffect, useRef } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ToastProvider } from './context/ToastContext';
 import { ClientAuthProvider } from './context/ClientAuthContext';
 import { RegionProvider } from './context/RegionContext';
+import { trackPageView } from './utils/analytics';
 
 
 // Core Public Layout & Home
@@ -45,9 +46,30 @@ const PageLoadingFallback: React.FC = () => (
   </div>
 );
 
+/**
+ * Fires Meta Pixel PageView on client-side route transitions without
+ * duplicating the initial PageView triggered by index.html.
+ */
+const MetaPixelPageTracker: React.FC = () => {
+  const { pathname, search } = useLocation();
+  const lastTrackedRouteRef = useRef(`${pathname}${search}`);
+
+  useEffect(() => {
+    const currentRoute = `${pathname}${search}`;
+    if (currentRoute === lastTrackedRouteRef.current) {
+      return;
+    }
+    lastTrackedRouteRef.current = currentRoute;
+    trackPageView();
+  }, [pathname, search]);
+
+  return null;
+};
+
 export const App: React.FC = () => {
   return (
     <BrowserRouter>
+      <MetaPixelPageTracker />
       <RegionProvider>
         <ToastProvider>
           <ClientAuthProvider>
